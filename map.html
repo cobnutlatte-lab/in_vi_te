@@ -61,6 +61,8 @@ a{color:inherit}
 .is-bp .cmp-l{background:#3d5c94;color:#eef3fb}
 .compass{color:inherit}
 .compass:hover,.compass:focus-visible{outline:3px dashed currentColor;outline-offset:3px}
+.swipe-hint,.cap-sw{display:none}
+@media (max-width:760px){.swipe-hint{display:block;margin:0;padding:.45rem 1rem;border-bottom:2px solid currentColor;font-size:.9rem;font-weight:700}.cap-sw{display:inline-block;font:inherit;font-weight:700;font-size:.9rem;padding:.3rem .7rem;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}.cap-sw:focus-visible{outline:3px dashed currentColor;outline-offset:2px}}
 .info{padding:.8rem 1rem;border-top:2px solid currentColor;min-height:5.6rem}
 .info-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;font-family:var(--display);font-weight:900;font-size:1.25rem}
 .info-h .mono{font-size:.9rem;font-weight:700}
@@ -203,6 +205,7 @@ a{color:inherit}
 </header>
 <main class="wrap" id="main">
   <figure class="mapbox is-bp" id="mapbox">
+    <p class="swipe-hint">지도를 옆으로 밀면 나머지 구역이 보입니다.</p>
     <div class="mapscroll" id="mapscroll">
       <div class="mapwrap">
         <button type="button" class="compass" id="compass" aria-label="펜화 지도로 바꾸기"><span class="cmp-l" id="cmp-l" aria-hidden="true">펜화로</span></button>
@@ -361,7 +364,7 @@ a{color:inherit}
       <p id="info-s" class="op-note" hidden></p>
       <p id="info-bp" hidden><a class="bp-link" href="blueprints.html">이 건물 도면 보기</a></p>
     </div>
-    <figcaption class="map-cap"><span>애틸렌, 2048년</span><span id="style-name">청사진 지도</span></figcaption>
+    <figcaption class="map-cap"><span>애틸렌, 2048년</span><span id="style-name">청사진 지도</span><button type="button" class="cap-sw" id="cap-sw">펜화 지도로 바꾸기</button></figcaption>
   </figure>
   <section class="sec bplist" aria-labelledby="h-bp">
     <h2 id="h-bp">건물 도면</h2>
@@ -396,13 +399,17 @@ a{color:inherit}
   var INFO={"res": {"n": "주택가", "c": "●●○○", "v": "2/4", "t": "칩 있는 시민이 사는 곳. 학교와 급수소가 있고, 오피스타운으로 가는 큰길에 검문소가 있다.", "s": ""}, "beach": {"n": "해변", "c": "○○○○", "v": "0/4", "t": "칩 검사가 거의 없다. 하수도 배수구가 바다 쪽으로 열린다.", "s": ""}, "office": {"n": "오피스타운", "c": "●●●○", "v": "3/4", "t": "건물마다 칩 검사. 낮 임무에서 가장 위험한 곳.", "s": ""}, "ind": {"n": "공업지구", "c": "●○○○", "v": "1/4", "t": "입구 검문소에서만 검사. 안드로이드 생산 공장과 폐공장이 많다.", "s": ""}, "dock": {"n": "부두", "c": "●●○○", "v": "2/4", "t": "입구 검문소, 화물 창고, 크레인과 배.", "s": ""}, "dump": {"n": "쓰레기 처리장", "c": "○○○○", "v": "0/4", "t": "도시의 쓰레기가 모이는 곳. 검사는 거의 없다.", "s": ""}, "holtun": {"n": "홀턴", "c": "●●●●", "v": "4/4", "t": "애틸렌에서 가장 비싼 구역. 빨간 성벽 안에 서전트 인더스트리와 저택가가 있고, 입구 검문소에서 늘 칩을 검사한다.", "s": ""}, "hq": {"n": "서전트 인더스트리", "c": "●●●●", "v": "4/4", "t": "홀턴 안 회사 내부 구역. 반환된 안드로이드가 인계되는 곳.", "s": ""}, "mansion": {"n": "저택가", "c": "●●●●", "v": "4/4", "t": "홀턴 안 상류층의 집들.", "s": ""}, "eden": {"n": "에덴", "c": "●●●○", "v": "3/4", "t": "경비 업체. 홀턴 성벽 바로 밖, 서전트 인더스트리 옆. 담장 안에 본관과 헬기장, 숙소동, 경비 차량이 있다. 도시 검문소 경비를 맡는다.", "s": ""}, "school": {"n": "학교", "c": "●●○○", "v": "2/4", "t": "칩이 등록된 아이만 다니는 학교.", "s": ""}, "water": {"n": "급수소", "c": "●●○○", "v": "2/4", "t": "칩을 찍고 정해진 양만 물을 받는 곳. 칩 없는 혁명군은 여기서 물을 받을 수 없다.", "s": ""}, "bohoso": {"n": "아동 보호소", "c": "○○○○", "v": "0/4", "t": "쓰레기 처리장 바로 옆이라 다들 쓰레기통이라 부른다. 혁명군이 어린 시절을 보낸 곳.", "s": ""}, "desal": {"n": "담수화 시설", "c": "●●●○", "v": "3/4", "t": "부두 남쪽 반도 끝. 바닷물을 마실 물로 바꾼다. 물은 홀턴과 공업지구로 먼저 간다.", "s": ""}, "base": {"n": "혁명군 거점", "c": "없음", "v": "없음", "t": "공업지구 폐공장 지하. 칩 검사가 닿지 않는다.", "s": ""}};
   var box=document.getElementById('mapbox'),cmp=document.getElementById('compass'),sty=document.getElementById('style-name');
   var svgs=box.querySelectorAll('svg.map'),pen=svgs[0],bp=svgs[1];
-  cmp.addEventListener('click',function(){
+  var csw=document.getElementById('cap-sw');
+  function flip(){
     var toBp=!bp.hasAttribute('hidden')?false:true;
     if(toBp){pen.setAttribute('hidden','');bp.removeAttribute('hidden');}else{bp.setAttribute('hidden','');pen.removeAttribute('hidden');}
     box.classList.toggle('is-bp',toBp);box.classList.toggle('is-pen',!toBp);document.body.classList.toggle('bpmode',toBp);
     cmp.setAttribute('aria-label',toBp?'펜화 지도로 바꾸기':'청사진 지도로 바꾸기');
     sty.textContent=toBp?'청사진 지도':'펜화 지도';document.getElementById('cmp-l').textContent=toBp?'펜화로':'청사진으로';
-  });
+    if(csw)csw.textContent=toBp?'펜화 지도로 바꾸기':'청사진 지도로 바꾸기';
+  }
+  cmp.addEventListener('click',flip);
+  if(csw)csw.addEventListener('click',flip);
   var hits=box.querySelectorAll('.hit'),pinned=null,n=document.getElementById('info-n'),cd=document.getElementById('info-cd'),cv=document.getElementById('info-cv'),t=document.getElementById('info-t'),s=document.getElementById('info-s');
   var BP={hq:1,eden:1,bohoso:1,base:1,desal:1},bpp=document.getElementById('info-bp'),bpl=bpp.querySelector('a');
   var dflt={n:n.textContent,c:'',t:t.textContent,s:''};
@@ -423,9 +430,16 @@ a{color:inherit}
     h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pinned=(pinned===k)?null:k;show(pinned||k);}});
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){pinned=null;show(null);}});
-  document.addEventListener('click',function(e){if(pinned&&!(e.target.closest&&(e.target.closest('.hit')||e.target.closest('#compass')))){pinned=null;show(null);}});
+  document.addEventListener('click',function(e){if(pinned&&!(e.target.closest&&(e.target.closest('.hit')||e.target.closest('#compass')||e.target.closest('#cap-sw')))){pinned=null;show(null);}});
   var sc=document.getElementById('mapscroll');
   if(sc.scrollWidth>sc.clientWidth) sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;
+  var hk=location.hash.slice(1);
+  if(hk&&INFO[hk]){
+    pinned=hk;show(hk);
+    var hh=box.querySelector('svg.map:not([hidden]) .hit[data-k="'+hk+'"]');
+    if(hh&&sc.scrollWidth>sc.clientWidth){var r=hh.getBoundingClientRect(),w=sc.getBoundingClientRect();sc.scrollLeft+=(r.left+r.width/2)-(w.left+w.width/2);}
+    box.scrollIntoView({block:'start'});
+  }
   var pl=document.getElementById('b-pl'),op=document.getElementById('b-op');
   if(pl&&op){
     function set(isOp){document.body.classList.toggle('show-op',isOp);pl.setAttribute('aria-pressed',String(!isOp));op.setAttribute('aria-pressed',String(isOp));}

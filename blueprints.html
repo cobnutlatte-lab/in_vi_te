@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>애틸렌 건물 도면 · 서전트 인더스트리</title>
+<title>애틸렌 건물 도면 — UNREGISTERED 혁명군 2기수</title>
 <meta name="claude:search" content="가상의 바닷가 도시 애틸렌의 주요 건물 도면 모음. 서전트 인더스트리 본사, 경비 업체 에덴 본관, 아동 보호소, 혁명군 거점, 담수화 시설의 층별 평면도를 청사진 스타일로 보여 준다. 방을 누르면 설명이 나온다. 창작 커뮤니티 세계관 자료, 건물 평면도, 설계도.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,8 @@ a{color:inherit}
 
 .sheet{margin-top:1.25rem;border:2px solid var(--bp-ln);background:var(--bp);color:var(--bp-ln);box-shadow:8px 8px 0 #b3191c}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.swipe-hint{display:none}
+@media (max-width:760px){.swipe-hint{display:block;margin:0 0 .4rem;font-size:.9rem;font-weight:700;color:var(--ink2)}}
 .fl[hidden]{display:none}
 @media (max-width:760px){.fl{width:820px}}
 .plan{width:100%;height:auto}
@@ -180,8 +182,9 @@ a{color:inherit}
       <div><h2>서전트 인더스트리 본사</h2><p class="where">홀턴 성벽 안, 회사 내부 구역 · <span class="mono">●●●●</span> 칩 검사 4/4</p></div>
       <div class="seg" role="group" aria-label="본사 층 고르기"><button type="button" data-f="hq-1f" aria-pressed="true">1층</button><button type="button" data-f="hq-2f" aria-pressed="false">2층</button><button type="button" data-f="hq-b1" aria-pressed="false">지하</button></div>
     </div>
-    <p class="intro">반환된 안드로이드가 인계되어 머무는 건물입니다. 1층은 인계와 접수, 2층은 반환된 안드로이드가 지내는 내부 구역입니다. 내부 구역 안에서는 자유롭게 다닐 수 있지만, 빗금 친 방은 직원만 들어갑니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <p class="intro">반환된 안드로이드가 인계되어 머무는 건물입니다. 1층은 인계와 접수, 2층은 반환된 안드로이드가 지내는 내부 구역입니다. 내부 구역 안에서는 자유롭게 다닐 수 있지만, 빗금 친 방은 직원만 들어갑니다. <a class="tomap" href="map.html#hq">도시 지도에서 위치 보기</a></p>
     <figure class="sheet">
+      <p class="swipe-hint">도면을 옆으로 밀면 나머지 방이 보입니다.</p>
       <div class="scroll"><div class="fl" data-f="hq-1f"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="서전트 인더스트리 본사 1층 평면도 · 인계와 접수" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="hq-1f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="hq-1f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="hq-1f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="hq-1f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="hq-1f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
 <g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#hq-1f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
@@ -422,8 +425,9 @@ a{color:inherit}
       <div><h2>에덴 본관</h2><p class="where">홀턴 서쪽 성벽 바로 밖, 에덴 담장 안 · <span class="mono">●●●○</span> 칩 검사 3/4</p></div>
       <div class="seg" role="group" aria-label="에덴 층 고르기"><button type="button" data-f="eden-1f" aria-pressed="true">1층</button><button type="button" data-f="eden-2f" aria-pressed="false">2층</button><button type="button" data-f="eden-3f" aria-pressed="false">3층</button><button type="button" data-f="eden-rf" aria-pressed="false">옥상</button></div>
     </div>
-    <p class="intro">경비 업체 에덴의 본관입니다. 도시 검문소 경비를 맡고 있어서, 검문소에서 읽은 칩 기록이 이 건물로 모입니다. 담장 안에는 본관 말고도 숙소동 세 채와 경비 차량 주차장이 있습니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <p class="intro">경비 업체 에덴의 본관입니다. 도시 검문소 경비를 맡고 있어서, 검문소에서 읽은 칩 기록이 이 건물로 모입니다. 담장 안에는 본관 말고도 숙소동 세 채와 경비 차량 주차장이 있습니다. <a class="tomap" href="map.html#eden">도시 지도에서 위치 보기</a></p>
     <figure class="sheet">
+      <p class="swipe-hint">도면을 옆으로 밀면 나머지 방이 보입니다.</p>
       <div class="scroll"><div class="fl" data-f="eden-1f"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="에덴 본관 1층 평면도 · 출동과 출입" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="eden-1f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="eden-1f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="eden-1f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="eden-1f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="eden-1f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
 <g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#eden-1f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
@@ -721,8 +725,9 @@ a{color:inherit}
       <div><h2>아동 보호소</h2><p class="where">쓰레기 처리장 바로 옆 · <span class="mono">○○○○</span> 칩 검사 0/4</p></div>
       <div class="seg" role="group" aria-label="보호소 층 고르기"><button type="button" data-f="bohoso-1f" aria-pressed="true">1층</button><button type="button" data-f="bohoso-2f" aria-pressed="false">2층</button></div>
     </div>
-    <p class="intro">버려진 아이들이 보내지는 시설입니다. 처리장 바로 옆이라 다들 쓰레기통이라 부릅니다. 혁명군 모두가 어린 시절을 이곳에서 보냈습니다. 빗금 친 방은 아이들에게 잠겨 있는 곳입니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <p class="intro">버려진 아이들이 보내지는 시설입니다. 처리장 바로 옆이라 다들 쓰레기통이라 부릅니다. 혁명군 모두가 어린 시절을 이곳에서 보냈습니다. 빗금 친 방은 아이들에게 잠겨 있는 곳입니다. <a class="tomap" href="map.html#bohoso">도시 지도에서 위치 보기</a></p>
     <figure class="sheet">
+      <p class="swipe-hint">도면을 옆으로 밀면 나머지 방이 보입니다.</p>
       <div class="scroll"><div class="fl" data-f="bohoso-1f"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="아동 보호소 1층 평면도" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="bohoso-1f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="bohoso-1f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="bohoso-1f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="bohoso-1f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="bohoso-1f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
 <g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#bohoso-1f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
@@ -929,8 +934,9 @@ a{color:inherit}
       <div><h2>혁명군 거점</h2><p class="where">공업지구 폐공장 지하 · <span class="mono">없음</span> 칩 검사 없음</p></div>
       <div class="seg" role="group" aria-label="거점 층 고르기"><button type="button" data-f="base-gf" aria-pressed="true">지상</button><button type="button" data-f="base-b1" aria-pressed="false">지하</button></div>
     </div>
-    <p class="intro">겉으로는 멈춘 공장입니다. 기계 밑 해치로 내려가면 혁명군이 사는 지하가 나옵니다. 칩 검사가 닿지 않고, 하수도로 도시 곳곳과 이어집니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <p class="intro">겉으로는 멈춘 공장입니다. 기계 밑 해치로 내려가면 혁명군이 사는 지하가 나옵니다. 칩 검사가 닿지 않고, 하수도로 도시 곳곳과 이어집니다. <a class="tomap" href="map.html#base">도시 지도에서 위치 보기</a></p>
     <figure class="sheet">
+      <p class="swipe-hint">도면을 옆으로 밀면 나머지 방이 보입니다.</p>
       <div class="scroll"><div class="fl" data-f="base-gf"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="혁명군 거점 지상 평면도 · 폐공장" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="base-gf-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="base-gf-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="base-gf-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="base-gf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="base-gf-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
 <g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#base-gf-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
@@ -1074,8 +1080,9 @@ a{color:inherit}
       <div><h2>담수화 시설</h2><p class="where">부두 남쪽 반도 끝 · <span class="mono">●●●○</span> 칩 검사 3/4</p></div>
       <div class="seg" role="group" aria-label="담수화 층 고르기"><button type="button" data-f="desal-site" aria-pressed="true">배치도</button></div>
     </div>
-    <p class="intro">바닷물을 마실 물로 바꾸는 곳입니다. 안드로이드 기술에 물이 꼭 필요해서 이 시설이 도시의 목줄을 쥐고 있습니다. 만든 물은 홀턴과 공업지구로 먼저 갑니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <p class="intro">바닷물을 마실 물로 바꾸는 곳입니다. 안드로이드 기술에 물이 꼭 필요해서 이 시설이 도시의 목줄을 쥐고 있습니다. 만든 물은 홀턴과 공업지구로 먼저 갑니다. <a class="tomap" href="map.html#desal">도시 지도에서 위치 보기</a></p>
     <figure class="sheet">
+      <p class="swipe-hint">도면을 옆으로 밀면 나머지 방이 보입니다.</p>
       <div class="scroll"><div class="fl" data-f="desal-site"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="담수화 시설 배치도 · 물 흐름" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="desal-site-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="desal-site-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="desal-site-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="desal-site-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="desal-site-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
 <g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#desal-site-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>

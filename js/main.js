@@ -43,7 +43,7 @@
 
       function done(ok) {
         status.classList.toggle('fail', !ok);
-        status.textContent = ok ? '양식을 복사했어요.' : '복사가 안 됐어요. 양식을 직접 드래그해서 복사해 주세요.';
+        status.textContent = ok ? '양식을 복사했습니다.' : '복사가 안 됐습니다. 양식을 직접 드래그해서 복사해 주세요.';
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
