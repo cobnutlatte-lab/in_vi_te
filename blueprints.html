@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>애틸렌 건물 도면 · 서전트 인더스트리</title>
+<meta name="claude:search" content="가상의 바닷가 도시 애틸렌의 주요 건물 도면 모음. 서전트 인더스트리 본사, 경비 업체 에덴 본관, 아동 보호소, 혁명군 거점, 담수화 시설의 층별 평면도를 청사진 스타일로 보여 준다. 방을 누르면 설명이 나온다. 창작 커뮤니티 세계관 자료, 건물 평면도, 설계도.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;family=Atkinson+Hyperlegible+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{
+  --black:#0b0b0c;--char:#161616;--char2:#2b2b2b;--ink:#f2f2ee;--ink2:#c9c9c2;--red-hi:#ff3b2f;
+  --bp:#3d5c94;--bp-ln:#eef3fb;--bp-hi:#ffe27a;--bp-red:#ffb0a6;
+  --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --display:"Pretendard Variable",Pretendard,"Atkinson Hyperlegible Next","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"Atkinson Hyperlegible Mono","Pretendard Variable",Pretendard,ui-monospace,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black) url("assets/wall.webp") 0 0/520px auto;color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+svg{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.top{padding:2.5rem 0 1.5rem;border-bottom:1px solid var(--char2)}
+.kicker{font-family:var(--mono);font-size:.85rem;letter-spacing:.08em;color:var(--ink2)}
+.title{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;margin-top:.4rem;
+  -webkit-mask:url("assets/grunge.webp") 0 0/360px auto repeat;mask:url("assets/grunge.webp") 0 0/360px auto repeat}
+.title span{display:block}
+.title .shift{padding-left:1.1em;color:var(--red-hi)}
+.lede{max-width:46rem;margin-top:1rem;color:var(--ink2)}
+.op-lede{color:var(--bp-red);font-weight:700}
+
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin:1.75rem 0 1.25rem;border:2px solid var(--ink);width:fit-content;max-width:100%}
+.tabs button{font:inherit;font-weight:700;font-size:1rem;padding:.6rem 1.1rem;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.tabs button+button{border-left:2px solid var(--ink)}
+.tabs button .mono{font-size:.8rem;opacity:.75;margin-right:.2rem}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--black)}
+.tabs button:hover[aria-selected="false"]{background:var(--char2)}
+@media (max-width:640px){.tabs{width:100%}.tabs button{flex:1 1 30%;padding:.55rem .5rem}.tabs button+button{border-left:0}.tabs button{border:1px solid var(--ink)}}
+
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem}
+.bld h2{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15}
+.where{color:var(--ink2);font-size:.98rem;margin-top:.2rem}
+.intro{max-width:52rem;margin-top:.8rem}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--ink)}
+.seg button{font:inherit;font-weight:700;font-size:.95rem;padding:.5rem 1rem;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--black)}
+.seg button[aria-pressed="true"]::before{content:"■ "}
+.seg button[aria-pressed="false"]::before{content:"□ "}
+.seg button:hover[aria-pressed="false"]{background:var(--char2)}
+
+.days{list-style:none;padding:0;margin-top:1rem;display:grid;gap:.35rem}
+.days li{display:flex;gap:.7rem;align-items:baseline;color:var(--bp-red);font-weight:700}
+.days .n{flex:none;display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#ff5444;color:#fff;font-family:var(--mono)}
+
+.sheet{margin-top:1.25rem;border:2px solid var(--bp-ln);background:var(--bp);color:var(--bp-ln);box-shadow:8px 8px 0 #b3191c}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.fl[hidden]{display:none}
+@media (max-width:760px){.fl{width:820px}}
+.plan{width:100%;height:auto}
+.plan *{pointer-events:none}
+.plan .hit{pointer-events:all;cursor:pointer;fill:transparent;stroke:none;outline:none}
+.plan .hit.on,.plan .hit:focus-visible{fill:rgba(255,236,150,.2);stroke:var(--bp-hi);stroke-width:4}
+.plan text{paint-order:stroke;stroke:var(--bp);stroke-linejoin:round;fill:var(--bp-ln)}
+.plan .rn{font-family:var(--display);font-weight:800;stroke-width:5px}
+.plan .ra{font-family:var(--mono);font-size:10.5px;stroke-width:4px;fill-opacity:.8}
+.plan .cr{font-family:var(--font);font-size:11px;letter-spacing:.3em;stroke-width:4px;fill-opacity:.7}
+.plan .nt{font-family:var(--font);font-weight:700;font-size:13px;stroke-width:4px;font-style:italic}
+.plan .nt.b{font-size:14px;font-style:normal;font-weight:800}
+.plan .dm{font-family:var(--mono);font-size:12px;stroke-width:4px}
+.plan .dm.b{font-weight:700;font-size:13px}
+.plan .hpad{font-family:var(--display);font-weight:900;stroke:none;fill-opacity:.85}
+.plan .mn{font-family:var(--mono);font-weight:700;font-size:16px;stroke:none;fill:#fff}
+.plan .tbs{font-family:var(--font);font-size:11px;stroke:none;fill-opacity:.75}
+.plan .tbt{font-family:var(--display);font-weight:900;font-size:16px;stroke:none}
+.plan .tbv{font-family:var(--display);font-weight:700;font-size:14px;stroke:none}
+.plan .tbv.mono{font-family:var(--mono)}
+.plan .stamp{font-family:var(--display);font-weight:900;font-size:34px;letter-spacing:.3em;fill:#ff5444;stroke:none}
+.plan .stamp2{font-family:var(--font);font-weight:700;font-size:14px;fill:#ff5444;stroke:none}
+
+.info{padding:.8rem 1rem;border-top:2px solid currentColor;min-height:5.6rem}
+.info-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;font-family:var(--display);font-weight:900;font-size:1.25rem}
+.ir{font-family:var(--mono);font-size:.9rem;font-weight:700}
+.it{font-size:1rem;margin-top:.2rem}
+.op-note{margin-top:.3rem;font-size:.95rem;font-weight:700;color:var(--bp-red)}
+
+.rooms{width:100%;border-collapse:collapse;margin-top:1.25rem;font-size:.98rem}
+.rooms[hidden]{display:none}
+.rooms caption{text-align:left;font-family:var(--display);font-weight:900;font-size:1.1rem;padding-bottom:.4rem}
+.rooms th,.rooms td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-top:1px solid var(--char2)}
+.rooms th{width:13rem;font-weight:800;white-space:nowrap}
+.rooms .tag{display:inline-block;margin-left:.4rem;font-size:.75rem;font-weight:700;padding:0 .35rem;border:1.5px solid var(--ink2);color:var(--ink2)}
+.rooms .src{display:inline-block;margin-right:.5rem;font-family:var(--mono);font-size:.75rem;font-weight:700;padding:0 .35rem}
+.rooms .src.s{background:var(--ink);color:var(--black)}
+.rooms .src.p{border:1.5px dashed var(--ink2);color:var(--ink2)}
+.rooms .op{display:block;color:var(--bp-red);font-weight:700;margin-top:.15rem}
+@media (max-width:640px){.rooms th,.rooms td{display:block;width:auto;border-top:0;padding:.15rem 0}.rooms tr{display:block;border-top:1px solid var(--char2);padding:.5rem 0}.rooms th{white-space:normal}}
+
+.sec{margin:2.5rem 0 1rem}
+.sec h2{font-family:var(--display);font-weight:900;font-size:1.4rem;margin-bottom:.6rem}
+.legend{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.6rem 1.5rem;background:var(--bp);color:var(--bp-ln);border:2px solid var(--bp-ln);padding:1rem}
+.legend li{display:flex;gap:.8rem;align-items:center;font-size:.95rem}
+.legend svg{flex:none;width:52px;height:28px}
+.foot{border-top:1px solid var(--char2);padding:1.5rem 0 2.5rem;margin-top:2rem;color:var(--ink2);font-size:.9rem}
+
+/* 2기 사이트 머리글·메뉴 (map.html과 같음) */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:30;background:var(--ink);color:#000;padding:.5rem 1rem;font-weight:700}
+.skip:focus{top:1rem}
+.bar{position:sticky;top:0;z-index:20;background:var(--black);border-bottom:1px solid var(--char2)}
+.bar .wrap{width:min(1240px,100% - 2.5rem)}
+.bar-row{display:flex;align-items:stretch;justify-content:space-between;gap:1.5rem;min-height:4.5rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;padding-right:1.25rem;border-right:1px solid var(--char2)}
+.brand-mark{width:auto;height:2.6rem;transition:transform .35s var(--ease)}
+.brand:hover .brand-mark{transform:rotate(-8deg)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text b{font-family:var(--mono);letter-spacing:.06em}
+.brand-text small{font-size:.8rem;color:var(--ink2)}
+.brand:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.nav{display:flex;align-items:stretch}
+.nav a{position:relative;display:flex;align-items:center;padding:0 1.1rem;text-decoration:none;font-weight:700;letter-spacing:.02em}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red-hi);transform:scaleX(0);transition:transform .25s var(--ease)}
+.nav a:hover::after{transform:scaleX(.5)}
+.nav a[aria-current]::after{transform:scaleX(1)}
+.nav a[aria-current]{color:#fff}
+.nav a:focus-visible{outline-offset:-3px}
+.foot{border-top:4px solid var(--red)}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.foot a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+@media (max-width:760px){
+  .bar{position:static}
+  .bar-row{flex-direction:column;gap:0;min-height:0}
+  .brand{border-right:0;padding:.75rem 0}
+  .nav{overflow-x:auto;border-top:1px solid var(--char2);margin:0 -1.25rem;padding:0 .5rem}
+  .nav a{min-height:3rem;padding:0 .9rem;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.brand-mark,.nav a::after{transition:none}}
+
+.crumb{margin-bottom:.6rem;font-weight:700}
+.crumb a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+.tomap{display:inline-block;margin-top:.5rem;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="bar">
+  <div class="wrap bar-row">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="assets/hand-mark.webp" width="140" height="178" alt="">
+      <span class="brand-text"><b>UNREGISTERED</b><small>혁명군 2기수</small></span>
+    </a>
+    <nav class="nav" aria-label="사이트 이동">
+      <a href="index.html#us">우리</a>
+      <a href="index.html#world" aria-current="true">세계</a>
+      <a href="index.html#signals">수신호</a>
+      <a href="index.html#run">진행</a>
+      <a href="index.html#glossary">용어</a>
+      <a href="index.html#join">합류</a>
+    </nav>
+  </div>
+</header>
+<header class="top">
+  <div class="wrap"><p class="crumb"><a href="map.html">← 도시 지도</a></p>
+    <p class="kicker">서전트 인더스트리 · 2기수</p>
+    <h1 class="title"><span>애틸렌</span><span class="shift">건물 도면</span></h1>
+    <p class="lede">이야기가 벌어지는 건물 다섯 곳의 평면도입니다. 건물과 층을 고르고, 방을 누르면 설명이 나옵니다.</p>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <div class="tabs" role="tablist" aria-label="건물"><button type="button" role="tab" id="t-hq" aria-controls="p-hq" aria-selected="true" tabindex="0"><span class="mono">01</span> 본사</button><button type="button" role="tab" id="t-eden" aria-controls="p-eden" aria-selected="false" tabindex="-1"><span class="mono">02</span> 에덴</button><button type="button" role="tab" id="t-bohoso" aria-controls="p-bohoso" aria-selected="false" tabindex="-1"><span class="mono">03</span> 보호소</button><button type="button" role="tab" id="t-base" aria-controls="p-base" aria-selected="false" tabindex="-1"><span class="mono">04</span> 거점</button><button type="button" role="tab" id="t-desal" aria-controls="p-desal" aria-selected="false" tabindex="-1"><span class="mono">05</span> 담수화</button></div>
+  
+  <section class="bld" role="tabpanel" id="p-hq" aria-labelledby="t-hq">
+    <div class="bhead">
+      <div><h2>서전트 인더스트리 본사</h2><p class="where">홀턴 성벽 안, 회사 내부 구역 · <span class="mono">●●●●</span> 칩 검사 4/4</p></div>
+      <div class="seg" role="group" aria-label="본사 층 고르기"><button type="button" data-f="hq-1f" aria-pressed="true">1층</button><button type="button" data-f="hq-2f" aria-pressed="false">2층</button><button type="button" data-f="hq-b1" aria-pressed="false">지하</button></div>
+    </div>
+    <p class="intro">반환된 안드로이드가 인계되어 머무는 건물입니다. 1층은 인계와 접수, 2층은 반환된 안드로이드가 지내는 내부 구역입니다. 내부 구역 안에서는 자유롭게 다닐 수 있지만, 빗금 친 방은 직원만 들어갑니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <figure class="sheet">
+      <div class="scroll"><div class="fl" data-f="hq-1f"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="서전트 인더스트리 본사 1층 평면도 · 인계와 접수" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="hq-1f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="hq-1f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="hq-1f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="hq-1f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="hq-1f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#hq-1f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="307.7" y="92" width="170.9" height="192.3" fill="url(#hq-1f-h)"/>
+<rect x="628.2" y="92" width="106.8" height="192.3" fill="url(#hq-1f-h)"/>
+<rect x="735" y="92" width="149.5" height="192.3" fill="url(#hq-1f-h)"/>
+<rect x="115.5" y="327" width="170.9" height="235" fill="url(#hq-1f-h)"/>
+<rect x="286.4" y="327" width="256.4" height="235" fill="url(#hq-1f-h)"/>
+<rect x="115.5" y="92" width="192.3" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="307.7" y="92" width="170.9" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="478.6" y="92" width="149.5" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="628.2" y="92" width="106.8" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="735" y="92" width="149.5" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="115.5" y="284.3" width="769.1" height="42.7" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="115.5" y="327" width="170.9" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="286.4" y="327" width="256.4" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="542.7" y="327" width="85.5" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="628.2" y="327" width="256.4" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="115.5" y="92" width="769.1" height="470" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="115.5" y="92" width="769.1" height="470" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M542.7 369.3H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 380.9H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 392.4H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 404H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 415.6H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 427.1H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 438.7H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 450.3H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 461.9H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 473.4H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 485H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 496.6H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 508.1H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 519.7H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M585.5 519.7V369.3" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#hq-1f-a)"/>
+<path d="M115.5 134.7V241.5" stroke="#3d5c94" stroke-width="9"/>
+<path d="M115.5 134.7V241.5" stroke="#eef3fb" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M307.7 166.8V198.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M307.7 166.8L339.8 166.8" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M307.7 198.8A32 32 0 0 0 339.8 166.8" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M478.6 166.8V198.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M478.6 166.8L510.7 166.8" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M478.6 198.8A32 32 0 0 0 510.7 166.8" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M200.9 284.3H227.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M200.9 284.3L200.9 257.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M227.6 284.3A26.7 26.7 0 0 0 200.9 257.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M542.7 284.3H569.4" stroke="#3d5c94" stroke-width="4"/>
+<path d="M542.7 284.3L542.7 257.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M569.4 284.3A26.7 26.7 0 0 0 542.7 257.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M660.2 284.3H686.9" stroke="#3d5c94" stroke-width="4"/>
+<path d="M660.2 284.3L660.2 257.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M686.9 284.3A26.7 26.7 0 0 0 660.2 257.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M777.7 284.3H804.4" stroke="#3d5c94" stroke-width="4"/>
+<path d="M777.7 284.3L777.7 257.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M804.4 284.3A26.7 26.7 0 0 0 777.7 257.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M788.4 92H831.1" stroke="#3d5c94" stroke-width="9"/>
+<path d="M788.4 92L788.4 134.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M831.1 92A42.7 42.7 0 0 1 788.4 134.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M179.5 327H206.2" stroke="#3d5c94" stroke-width="4"/>
+<path d="M179.5 327L179.5 353.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M206.2 327A26.7 26.7 0 0 1 179.5 353.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M403.9 327H430.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M403.9 327L403.9 353.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M430.6 327A26.7 26.7 0 0 1 403.9 353.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M735 327H777.7" stroke="#3d5c94" stroke-width="4"/>
+<path d="M735 327L735 369.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M777.7 327A42.7 42.7 0 0 1 735 369.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M713.6 562H756.4" stroke="#3d5c94" stroke-width="9"/>
+<path d="M713.6 562L713.6 519.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M756.4 562A42.7 42.7 0 0 0 713.6 519.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M756.4 562H799.1" stroke="#3d5c94" stroke-width="9"/>
+<path d="M756.4 562L756.4 519.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M799.1 562A42.7 42.7 0 0 0 756.4 519.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M500 92L606.8 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M500 89.4H606.8" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M500 92H606.8" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M500 94.6H606.8" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M884.5 369.7L884.5 519.3" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M881.9 369.7V519.3" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M884.5 369.7V519.3" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M887.1 369.7V519.3" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M649.5 562L703 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M649.5 559.4H703" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M649.5 562H703" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M649.5 564.6H703" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M809.8 562L863.2 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M809.8 559.4H863.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M809.8 562H863.2" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M809.8 564.6H863.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M329.1 562L500 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M329.1 559.4H500" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M329.1 562H500" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M329.1 564.6H500" stroke="#eef3fb" stroke-width="1.1"/>
+<text x="211.6" y="185.1" text-anchor="middle" class="rn" font-size="15">인계 도크</text>
+<text x="211.6" y="202.1" text-anchor="middle" class="ra">324 m²</text>
+<text x="393.2" y="185.1" text-anchor="middle" class="rn" font-size="15">검수실</text>
+<text x="393.2" y="202.1" text-anchor="middle" class="ra">288 m²</text>
+<text x="553.4" y="185.1" text-anchor="middle" class="rn" font-size="15">재가동실</text>
+<text x="553.4" y="202.1" text-anchor="middle" class="ra">252 m²</text>
+<text x="681.6" y="185.1" text-anchor="middle" class="rn" font-size="15">경비실</text>
+<text x="681.6" y="202.1" text-anchor="middle" class="ra">180 m²</text>
+<text x="809.8" y="185.1" text-anchor="middle" class="rn" font-size="15">직원 출입구</text>
+<text x="809.8" y="202.1" text-anchor="middle" class="ra">252 m²</text>
+<text x="500" y="309.6" text-anchor="middle" class="cr">복도</text>
+<text x="200.9" y="441.5" text-anchor="middle" class="rn" font-size="15">기기 보관실</text>
+<text x="200.9" y="458.5" text-anchor="middle" class="ra">352 m²</text>
+<text x="414.5" y="441.5" text-anchor="middle" class="rn" font-size="15">수거팀 사무실</text>
+<text x="414.5" y="458.5" text-anchor="middle" class="ra">528 m²</text>
+<rect x="547.8" y="338.1" width="75.4" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="585.5" y="352.6" text-anchor="middle" class="rn st" font-size="12.5">계단·승강기</text>
+<text x="756.4" y="441.5" text-anchor="middle" class="rn" font-size="15">로비</text>
+<text x="756.4" y="458.5" text-anchor="middle" class="ra">528 m²</text>
+<path d="M115.5 62H884.5M115.5 55v14M884.5 55v14M110.5 67l10 -10M879.5 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">72 m</text>
+<path d="M85.5 92V562M78.5 92h14M78.5 562h14M80.5 97l10 -10M80.5 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(76.5 327) rotate(-90)" text-anchor="middle" class="dm">44 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="53.4" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="53.4" y="0" width="53.4" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="106.8" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">서전트 인더스트리 본사</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">1층 평면도 · 인계와 접수</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">SI-1F</text></g>
+</g>
+<g class="hits"><rect class="hit" x="115.5" y="92" width="192.3" height="192.3" data-k="hq-1f-dock" tabindex="0" role="button" aria-label="인계 도크"/><rect class="hit" x="307.7" y="92" width="170.9" height="192.3" data-k="hq-1f-check" tabindex="0" role="button" aria-label="검수실, 출입 제한"/><rect class="hit" x="478.6" y="92" width="149.5" height="192.3" data-k="hq-1f-boot" tabindex="0" role="button" aria-label="재가동실"/><rect class="hit" x="628.2" y="92" width="106.8" height="192.3" data-k="hq-1f-guard" tabindex="0" role="button" aria-label="경비실, 출입 제한"/><rect class="hit" x="735" y="92" width="149.5" height="192.3" data-k="hq-1f-gate" tabindex="0" role="button" aria-label="직원 출입구, 출입 제한"/><rect class="hit" x="115.5" y="327" width="170.9" height="235" data-k="hq-1f-store" tabindex="0" role="button" aria-label="기기 보관실, 출입 제한"/><rect class="hit" x="286.4" y="327" width="256.4" height="235" data-k="hq-1f-team" tabindex="0" role="button" aria-label="수거팀 사무실, 출입 제한"/><rect class="hit" x="628.2" y="327" width="256.4" height="235" data-k="hq-1f-lobby" tabindex="0" role="button" aria-label="로비"/></g></svg></div><div class="fl" data-f="hq-2f" hidden><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="서전트 인더스트리 본사 2층 평면도 · 내부 구역" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="hq-2f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="hq-2f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="hq-2f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="hq-2f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="hq-2f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#hq-2f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="414.5" y="327" width="128.2" height="235" fill="url(#hq-2f-h)"/>
+<rect x="628.2" y="327" width="128.2" height="235" fill="url(#hq-2f-h)"/>
+<rect x="756.4" y="327" width="128.2" height="235" fill="url(#hq-2f-h)"/>
+<rect x="115.5" y="92" width="213.6" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="329.1" y="92" width="213.6" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="542.7" y="92" width="149.5" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="692.3" y="92" width="192.3" height="192.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="115.5" y="284.3" width="769.1" height="42.7" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="115.5" y="327" width="299.1" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="414.5" y="327" width="128.2" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="542.7" y="327" width="85.5" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="628.2" y="327" width="128.2" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="756.4" y="327" width="128.2" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="115.5" y="92" width="769.1" height="470" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="115.5" y="92" width="769.1" height="470" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M542.7 369.3H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 380.9H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 392.4H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 404H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 415.6H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 427.1H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 438.7H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 450.3H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 461.9H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 473.4H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 485H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 496.6H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 508.1H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M542.7 519.7H628.2" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M585.5 519.7V369.3" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#hq-2f-a)"/>
+<path d="M200.9 284.3H227.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M200.9 284.3L200.9 257.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M227.6 284.3A26.7 26.7 0 0 0 200.9 257.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M414.5 284.3H441.2" stroke="#3d5c94" stroke-width="4"/>
+<path d="M414.5 284.3L414.5 257.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M441.2 284.3A26.7 26.7 0 0 0 414.5 257.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M596.1 284.3H622.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M596.1 284.3L596.1 257.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M622.8 284.3A26.7 26.7 0 0 0 596.1 257.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M756.4 284.3H783.1" stroke="#3d5c94" stroke-width="4"/>
+<path d="M756.4 284.3L756.4 257.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M783.1 284.3A26.7 26.7 0 0 0 756.4 257.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M222.3 327H254.3" stroke="#3d5c94" stroke-width="4"/>
+<path d="M222.3 327L222.3 359" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M254.3 327A32 32 0 0 1 222.3 359" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M468 327H494.7" stroke="#3d5c94" stroke-width="4"/>
+<path d="M468 327L468 353.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M494.7 327A26.7 26.7 0 0 1 468 353.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M574.8 327H601.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M574.8 327L574.8 353.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M601.5 327A26.7 26.7 0 0 1 574.8 353.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M670.9 327H697.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M670.9 327L670.9 353.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M697.6 327A26.7 26.7 0 0 1 670.9 353.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M799.1 327H825.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M799.1 327L799.1 353.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M825.8 327A26.7 26.7 0 0 1 799.1 353.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M136.8 92L307.7 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M136.8 89.4H307.7" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M136.8 92H307.7" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M136.8 94.6H307.7" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M350.5 92L521.4 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M350.5 89.4H521.4" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M350.5 92H521.4" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M350.5 94.6H521.4" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M713.6 92L863.2 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M713.6 89.4H863.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M713.6 92H863.2" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M713.6 94.6H863.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M115.5 348.4L115.5 540.6" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M112.9 348.4V540.6" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M115.5 348.4V540.6" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M118.1 348.4V540.6" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M147.5 562L382.5 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M147.5 559.4H382.5" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M147.5 562H382.5" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M147.5 564.6H382.5" stroke="#eef3fb" stroke-width="1.1"/>
+<text x="222.3" y="185.1" text-anchor="middle" class="rn" font-size="15">충전실 A</text>
+<text x="222.3" y="202.1" text-anchor="middle" class="ra">360 m²</text>
+<text x="435.9" y="185.1" text-anchor="middle" class="rn" font-size="15">충전실 B</text>
+<text x="435.9" y="202.1" text-anchor="middle" class="ra">360 m²</text>
+<text x="617.5" y="185.1" text-anchor="middle" class="rn" font-size="15">정비실</text>
+<text x="617.5" y="202.1" text-anchor="middle" class="ra">252 m²</text>
+<text x="788.4" y="185.1" text-anchor="middle" class="rn" font-size="15">안내원실</text>
+<text x="788.4" y="202.1" text-anchor="middle" class="ra">324 m²</text>
+<text x="500" y="309.6" text-anchor="middle" class="cr">복도</text>
+<text x="265" y="441.5" text-anchor="middle" class="rn" font-size="15">공용 홀</text>
+<text x="265" y="458.5" text-anchor="middle" class="ra">616 m²</text>
+<text x="478.6" y="441.5" text-anchor="middle" class="rn" font-size="15">관찰실</text>
+<text x="478.6" y="458.5" text-anchor="middle" class="ra">264 m²</text>
+<rect x="547.8" y="338.1" width="75.4" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="585.5" y="352.6" text-anchor="middle" class="rn st" font-size="12.5">계단·승강기</text>
+<text x="692.3" y="441.5" text-anchor="middle" class="rn" font-size="15">기록실</text>
+<text x="692.3" y="458.5" text-anchor="middle" class="ra">264 m²</text>
+<text x="820.5" y="441.5" text-anchor="middle" class="rn" font-size="15">제어실</text>
+<text x="820.5" y="458.5" text-anchor="middle" class="ra">264 m²</text>
+<path d="M115.5 62H884.5M115.5 55v14M884.5 55v14M110.5 67l10 -10M879.5 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">72 m</text>
+<path d="M85.5 92V562M78.5 92h14M78.5 562h14M80.5 97l10 -10M80.5 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(76.5 327) rotate(-90)" text-anchor="middle" class="dm">44 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="53.4" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="53.4" y="0" width="53.4" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="106.8" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">서전트 인더스트리 본사</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">2층 평면도 · 내부 구역</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">SI-2F</text></g>
+</g>
+<g class="hits"><rect class="hit" x="115.5" y="92" width="213.6" height="192.3" data-k="hq-2f-chgA" tabindex="0" role="button" aria-label="충전실 A"/><rect class="hit" x="329.1" y="92" width="213.6" height="192.3" data-k="hq-2f-chgB" tabindex="0" role="button" aria-label="충전실 B"/><rect class="hit" x="542.7" y="92" width="149.5" height="192.3" data-k="hq-2f-fix" tabindex="0" role="button" aria-label="정비실"/><rect class="hit" x="692.3" y="92" width="192.3" height="192.3" data-k="hq-2f-guide" tabindex="0" role="button" aria-label="안내원실"/><rect class="hit" x="115.5" y="327" width="299.1" height="235" data-k="hq-2f-hall" tabindex="0" role="button" aria-label="공용 홀"/><rect class="hit" x="414.5" y="327" width="128.2" height="235" data-k="hq-2f-obs" tabindex="0" role="button" aria-label="관찰실, 출입 제한"/><rect class="hit" x="628.2" y="327" width="128.2" height="235" data-k="hq-2f-rec" tabindex="0" role="button" aria-label="기록실, 출입 제한"/><rect class="hit" x="756.4" y="327" width="128.2" height="235" data-k="hq-2f-ctrl" tabindex="0" role="button" aria-label="제어실, 출입 제한"/></g></svg></div><div class="fl" data-f="hq-b1" hidden><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="서전트 인더스트리 본사 지하 평면도" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="hq-b1-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="hq-b1-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="hq-b1-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="hq-b1-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="hq-b1-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#hq-b1-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="115.5" y="92" width="769.1" height="470" fill="url(#hq-b1-h)" stroke="#eef3fb" stroke-width="7"/><rect x="115.5" y="92" width="769.1" height="470" fill="none" stroke="#3d5c94" stroke-width="3"/>
+<g transform="translate(500 327) rotate(-8)"><rect x="-170" y="-46" width="340" height="92" fill="#3d5c94" stroke="#ff5444" stroke-width="4"/><rect x="-162" y="-38" width="324" height="76" fill="none" stroke="#ff5444" stroke-width="1.5"/><text x="0" y="-2" text-anchor="middle" class="stamp">열람 제한</text><text x="0" y="26" text-anchor="middle" class="stamp2">이 층의 도면은 공개되지 않았습니다</text></g>
+<path d="M115.5 62H884.5M115.5 55v14M884.5 55v14M110.5 67l10 -10M879.5 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">72 m</text>
+<path d="M85.5 92V562M78.5 92h14M78.5 562h14M80.5 97l10 -10M80.5 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(76.5 327) rotate(-90)" text-anchor="middle" class="dm">44 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="53.4" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="53.4" y="0" width="53.4" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="106.8" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">서전트 인더스트리 본사</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">지하 평면도</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">SI-B1</text></g>
+</g>
+<g class="hits"></g></svg></div></div>
+      <div class="info" aria-live="polite"><p class="info-h"><span class="in">방을 고르세요</span><span class="ir"></span></p><p class="it">방 위에 마우스를 올리거나 누르면 설명이 나옵니다.</p><p class="is op-note" hidden></p></div>
+    </figure>
+    <table class="rooms" data-f="hq-1f"><caption>1층 방 목록</caption><tbody><tr><th scope="row">인계 도크</th><td>수거 차량이 들어와 멈추는 곳. 전원이 꺼진 채 실려 온 안드로이드가 여기서 회사로 넘어옵니다.</td></tr><tr><th scope="row">검수실 <span class="tag">출입 제한</span></th><td>실려 온 안드로이드를 확인하고, 전원을 끌 때 연결했던 액션아키테크닉 기기를 떼어 내는 곳.</td></tr><tr><th scope="row">재가동실</th><td>전원을 다시 켜는 곳. 깨어나면 여기서 회사의 수거 목적과 내부 구역에 관한 첫 안내를 받습니다.</td></tr><tr><th scope="row">경비실 <span class="tag">출입 제한</span></th><td>직원 출입구와 인계 도크를 지켜보는 곳.</td></tr><tr><th scope="row">직원 출입구 <span class="tag">출입 제한</span></th><td>직원이 칩을 찍고 드나드는 문. 홀턴 안쪽 길로 열립니다.</td></tr><tr><th scope="row">기기 보관실 <span class="tag">출입 제한</span></th><td>전원 종료용 액션아키테크닉 기기와 수거 장비를 두는 곳.</td></tr><tr><th scope="row">수거팀 사무실 <span class="tag">출입 제한</span></th><td>반환 신청을 받고, 신청 후 이틀 안에 방문할 수거 일정을 짜는 곳.</td></tr><tr><th scope="row">로비</th><td>반환을 신청하러 온 사람과 손님을 맞는 곳. 안쪽으로 들어가려면 칩 게이트를 지나야 합니다.</td></tr></tbody></table><table class="rooms" data-f="hq-2f" hidden><caption>2층 방 목록</caption><tbody><tr><th scope="row">충전실 A</th><td>반환된 안드로이드가 쉬면서 충전하는 방. 침상마다 충전 단자가 있습니다.</td></tr><tr><th scope="row">충전실 B</th><td>충전실 A와 같은 방. 두 방을 합쳐 스무 명 남짓 지낼 수 있습니다.</td></tr><tr><th scope="row">정비실</th><td>고장 난 곳을 고치는 방. 직원이 함께 있을 때만 쓸 수 있습니다.</td></tr><tr><th scope="row">안내원실</th><td>안내원 P가 머무는 방.</td></tr><tr><th scope="row">공용 홀</th><td>반환된 안드로이드들이 함께 지내는 가장 넓은 방. 안내원 P와 이야기를 나누는 곳입니다.</td></tr><tr><th scope="row">관찰실 <span class="tag">출입 제한</span></th><td>공용 홀 쪽 벽이 한쪽에서만 보이는 유리입니다. 직원만 들어갑니다.</td></tr><tr><th scope="row">기록실 <span class="tag">출입 제한</span></th><td>반환된 안드로이드의 감정 징후와 반환 경위를 모아 두는 방.</td></tr><tr><th scope="row">제어실 <span class="tag">출입 제한</span></th><td>회사가 기기에 심은 제어장치를 다루는 방. 문제 행동을 하면 여기서 행동을 멈추고, 갈 수 있는 구역을 좁힙니다.</td></tr></tbody></table><table class="rooms" data-f="hq-b1" hidden><caption>지하 방 목록</caption><tbody><tr><td colspan="2">이 층의 도면은 공개되지 않았습니다.</td></tr></tbody></table>
+  </section>
+  <section class="bld" role="tabpanel" id="p-eden" aria-labelledby="t-eden" hidden>
+    <div class="bhead">
+      <div><h2>에덴 본관</h2><p class="where">홀턴 서쪽 성벽 바로 밖, 에덴 담장 안 · <span class="mono">●●●○</span> 칩 검사 3/4</p></div>
+      <div class="seg" role="group" aria-label="에덴 층 고르기"><button type="button" data-f="eden-1f" aria-pressed="true">1층</button><button type="button" data-f="eden-2f" aria-pressed="false">2층</button><button type="button" data-f="eden-3f" aria-pressed="false">3층</button><button type="button" data-f="eden-rf" aria-pressed="false">옥상</button></div>
+    </div>
+    <p class="intro">경비 업체 에덴의 본관입니다. 도시 검문소 경비를 맡고 있어서, 검문소에서 읽은 칩 기록이 이 건물로 모입니다. 담장 안에는 본관 말고도 숙소동 세 채와 경비 차량 주차장이 있습니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <figure class="sheet">
+      <div class="scroll"><div class="fl" data-f="eden-1f"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="에덴 본관 1층 평면도 · 출동과 출입" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="eden-1f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="eden-1f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="eden-1f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="eden-1f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="eden-1f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#eden-1f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="421.7" y="92" width="156.7" height="182.8" fill="url(#eden-1f-h)"/>
+<rect x="578.3" y="92" width="130.6" height="182.8" fill="url(#eden-1f-h)"/>
+<rect x="708.9" y="92" width="104.4" height="182.8" fill="url(#eden-1f-h)"/>
+<rect x="186.7" y="92" width="235" height="182.8" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="421.7" y="92" width="156.7" height="182.8" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="578.3" y="92" width="130.6" height="182.8" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="708.9" y="92" width="104.4" height="182.8" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="274.8" width="626.7" height="52.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="327" width="182.8" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="369.4" y="327" width="78.3" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="447.8" y="327" width="156.7" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="604.4" y="327" width="208.9" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="92" width="626.7" height="470" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="186.7" y="92" width="626.7" height="470" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M369.4 369.3H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 383H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 396.6H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 410.3H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 424H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 437.7H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 451.3H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 465H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 478.7H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 492.4H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 506H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 519.7H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M408.6 519.7V369.3" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#eden-1f-a)"/>
+<path d="M186.7 379.2V509.8" stroke="#3d5c94" stroke-width="9"/>
+<path d="M186.7 379.2V509.8" stroke="#eef3fb" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M238.9 562H343.3" stroke="#3d5c94" stroke-width="9"/>
+<path d="M238.9 562H343.3" stroke="#eef3fb" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M251.9 327H284.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M251.9 327L251.9 359.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M284.6 327A32.6 32.6 0 0 1 251.9 359.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M291.1 274.8H323.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M291.1 274.8L291.1 242.1" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M323.8 274.8A32.6 32.6 0 0 0 291.1 242.1" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M473.9 274.8H506.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M473.9 274.8L473.9 242.1" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M506.5 274.8A32.6 32.6 0 0 0 473.9 242.1" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M630.6 274.8H656.7" stroke="#3d5c94" stroke-width="4"/>
+<path d="M630.6 274.8L630.6 248.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M656.7 274.8A26.1 26.1 0 0 0 630.6 248.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M748.1 274.8H774.2" stroke="#3d5c94" stroke-width="4"/>
+<path d="M748.1 274.8L748.1 248.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M774.2 274.8A26.1 26.1 0 0 0 748.1 248.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M389 327H421.7" stroke="#3d5c94" stroke-width="4"/>
+<path d="M389 327L389 359.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M421.7 327A32.6 32.6 0 0 1 389 359.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M500 327H532.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M500 327L500 359.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M532.6 327A32.6 32.6 0 0 1 500 359.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M604.4 431.4V464.1" stroke="#3d5c94" stroke-width="4"/>
+<path d="M604.4 431.4L637.1 431.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M604.4 464.1A32.6 32.6 0 0 0 637.1 431.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M682.8 562H735" stroke="#3d5c94" stroke-width="9"/>
+<path d="M682.8 562L682.8 509.8" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M735 562A52.2 52.2 0 0 0 682.8 509.8" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M212.8 92L395.6 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M212.8 89.4H395.6" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M212.8 92H395.6" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M212.8 94.6H395.6" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M813.3 353.1L813.3 535.9" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M810.7 353.1V535.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M813.3 353.1V535.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M815.9 353.1V535.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M630.6 562L669.7 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M630.6 559.4H669.7" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M630.6 562H669.7" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M630.6 564.6H669.7" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M748.1 562L800.3 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M748.1 559.4H800.3" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M748.1 562H800.3" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M748.1 564.6H800.3" stroke="#eef3fb" stroke-width="1.1"/>
+<text x="304.2" y="180.4" text-anchor="middle" class="rn" font-size="15">출동 대기실</text>
+<text x="304.2" y="197.4" text-anchor="middle" class="ra">252 m²</text>
+<text x="500" y="180.4" text-anchor="middle" class="rn" font-size="15">장비실</text>
+<text x="500" y="197.4" text-anchor="middle" class="ra">168 m²</text>
+<text x="643.6" y="180.4" text-anchor="middle" class="rn" font-size="15">무기고</text>
+<text x="643.6" y="197.4" text-anchor="middle" class="ra">140 m²</text>
+<text x="761.1" y="180.4" text-anchor="middle" class="rn" font-size="15">구금실</text>
+<text x="761.1" y="197.4" text-anchor="middle" class="ra">112 m²</text>
+<text x="500" y="304.9" text-anchor="middle" class="cr">복도</text>
+<text x="278.1" y="441.5" text-anchor="middle" class="rn" font-size="15">차량 통로</text>
+<text x="278.1" y="458.5" text-anchor="middle" class="ra">252 m²</text>
+<rect x="391.4" y="338.2" width="34.5" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="408.6" y="352.7" text-anchor="middle" class="rn st" font-size="12.5">계단</text>
+<text x="526.1" y="441.5" text-anchor="middle" class="rn" font-size="15">신원 조회 창구</text>
+<text x="526.1" y="458.5" text-anchor="middle" class="ra">216 m²</text>
+<text x="708.9" y="441.5" text-anchor="middle" class="rn" font-size="15">로비</text>
+<text x="708.9" y="458.5" text-anchor="middle" class="ra">288 m²</text>
+<path d="M186.7 62H813.3M186.7 55v14M813.3 55v14M181.7 67l10 -10M808.3 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">48 m</text>
+<path d="M156.7 92V562M149.7 92h14M149.7 562h14M151.7 97l10 -10M151.7 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(147.7 327) rotate(-90)" text-anchor="middle" class="dm">36 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="65.3" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="65.3" y="0" width="65.3" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="130.6" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">에덴 본관</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">1층 평면도 · 출동과 출입</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">ED-1F</text></g>
+</g>
+<g class="hits"><rect class="hit" x="186.7" y="92" width="235" height="182.8" data-k="eden-1f-ready" tabindex="0" role="button" aria-label="출동 대기실"/><rect class="hit" x="421.7" y="92" width="156.7" height="182.8" data-k="eden-1f-gear" tabindex="0" role="button" aria-label="장비실, 출입 제한"/><rect class="hit" x="578.3" y="92" width="130.6" height="182.8" data-k="eden-1f-arms" tabindex="0" role="button" aria-label="무기고, 출입 제한"/><rect class="hit" x="708.9" y="92" width="104.4" height="182.8" data-k="eden-1f-cell" tabindex="0" role="button" aria-label="구금실, 출입 제한"/><rect class="hit" x="186.7" y="327" width="182.8" height="235" data-k="eden-1f-cars" tabindex="0" role="button" aria-label="차량 통로"/><rect class="hit" x="447.8" y="327" width="156.7" height="235" data-k="eden-1f-idc" tabindex="0" role="button" aria-label="신원 조회 창구"/><rect class="hit" x="604.4" y="327" width="208.9" height="235" data-k="eden-1f-elob" tabindex="0" role="button" aria-label="로비"/></g></svg></div><div class="fl" data-f="eden-2f" hidden><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="에덴 본관 2층 평면도 · 관제" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="eden-2f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="eden-2f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="eden-2f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="eden-2f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="eden-2f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#eden-2f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="656.7" y="92" width="156.7" height="235" fill="url(#eden-2f-h)"/>
+<rect x="186.7" y="92" width="313.3" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="500" y="92" width="156.7" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="656.7" y="92" width="156.7" height="235" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="327" width="626.7" height="52.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="379.2" width="182.8" height="182.8" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="369.4" y="379.2" width="78.3" height="182.8" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="447.8" y="379.2" width="365.6" height="182.8" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="92" width="626.7" height="470" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="186.7" y="92" width="626.7" height="470" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M369.4 412.1H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 426.7H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 441.4H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 456H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 470.6H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 485.2H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 499.9H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 514.5H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 529.1H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M408.6 529.1V412.1" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#eden-2f-a)"/>
+<path d="M317.2 327H356.4" stroke="#3d5c94" stroke-width="4"/>
+<path d="M317.2 327L317.2 287.8" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M356.4 327A39.2 39.2 0 0 0 317.2 287.8" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M552.2 327H584.9" stroke="#3d5c94" stroke-width="4"/>
+<path d="M552.2 327L552.2 294.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M584.9 327A32.6 32.6 0 0 0 552.2 294.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M708.9 327H741.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M708.9 327L708.9 294.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M741.5 327A32.6 32.6 0 0 0 708.9 294.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M265 379.2H297.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M265 379.2L265 411.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M297.6 379.2A32.6 32.6 0 0 1 265 411.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M395.6 379.2H428.2" stroke="#3d5c94" stroke-width="4"/>
+<path d="M395.6 379.2L395.6 411.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M428.2 379.2A32.6 32.6 0 0 1 395.6 411.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M578.3 379.2H611" stroke="#3d5c94" stroke-width="4"/>
+<path d="M578.3 379.2L578.3 411.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M611 379.2A32.6 32.6 0 0 1 578.3 411.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M212.8 92L473.9 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M212.8 89.4H473.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M212.8 92H473.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M212.8 94.6H473.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M526.1 92L630.6 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M526.1 89.4H630.6" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M526.1 92H630.6" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M526.1 94.6H630.6" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M186.7 405.3L186.7 535.9" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M184.1 405.3V535.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M186.7 405.3V535.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M189.3 405.3V535.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M473.9 562L787.2 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M473.9 559.4H787.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M473.9 562H787.2" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M473.9 564.6H787.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M813.3 405.3L813.3 535.9" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M810.7 405.3V535.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M813.3 405.3V535.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M815.9 405.3V535.9" stroke="#eef3fb" stroke-width="1.1"/>
+<text x="343.3" y="206.5" text-anchor="middle" class="rn" font-size="15">관제실</text>
+<text x="343.3" y="223.5" text-anchor="middle" class="ra">432 m²</text>
+<text x="578.3" y="206.5" text-anchor="middle" class="rn" font-size="15">통신실</text>
+<text x="578.3" y="223.5" text-anchor="middle" class="ra">216 m²</text>
+<text x="735" y="206.5" text-anchor="middle" class="rn" font-size="15">서버실</text>
+<text x="735" y="223.5" text-anchor="middle" class="ra">216 m²</text>
+<text x="500" y="357.1" text-anchor="middle" class="cr">복도</text>
+<text x="278.1" y="467.6" text-anchor="middle" class="rn" font-size="15">브리핑실</text>
+<text x="278.1" y="484.6" text-anchor="middle" class="ra">196 m²</text>
+<rect x="391.4" y="385.7" width="34.5" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="408.6" y="400.2" text-anchor="middle" class="rn st" font-size="12.5">계단</text>
+<text x="630.6" y="467.6" text-anchor="middle" class="rn" font-size="15">사무실</text>
+<text x="630.6" y="484.6" text-anchor="middle" class="ra">392 m²</text>
+<path d="M186.7 62H813.3M186.7 55v14M813.3 55v14M181.7 67l10 -10M808.3 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">48 m</text>
+<path d="M156.7 92V562M149.7 92h14M149.7 562h14M151.7 97l10 -10M151.7 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(147.7 327) rotate(-90)" text-anchor="middle" class="dm">36 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="65.3" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="65.3" y="0" width="65.3" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="130.6" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">에덴 본관</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">2층 평면도 · 관제</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">ED-2F</text></g>
+</g>
+<g class="hits"><rect class="hit" x="186.7" y="92" width="313.3" height="235" data-k="eden-2f-ctl" tabindex="0" role="button" aria-label="관제실"/><rect class="hit" x="500" y="92" width="156.7" height="235" data-k="eden-2f-comm" tabindex="0" role="button" aria-label="통신실"/><rect class="hit" x="656.7" y="92" width="156.7" height="235" data-k="eden-2f-esrv" tabindex="0" role="button" aria-label="서버실, 출입 제한"/><rect class="hit" x="186.7" y="379.2" width="182.8" height="182.8" data-k="eden-2f-brief" tabindex="0" role="button" aria-label="브리핑실"/><rect class="hit" x="447.8" y="379.2" width="365.6" height="182.8" data-k="eden-2f-eoff" tabindex="0" role="button" aria-label="사무실"/></g></svg></div><div class="fl" data-f="eden-3f" hidden><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="에덴 본관 3층 평면도 · 임원" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="eden-3f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="eden-3f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="eden-3f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="eden-3f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="eden-3f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#eden-3f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="186.7" y="92" width="235" height="261.1" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="421.7" y="92" width="130.6" height="261.1" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="552.2" y="92" width="261.1" height="261.1" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="353.1" width="626.7" height="52.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="405.3" width="182.8" height="156.7" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="369.4" y="405.3" width="78.3" height="156.7" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="447.8" y="405.3" width="365.6" height="156.7" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="92" width="626.7" height="470" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="186.7" y="92" width="626.7" height="470" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M219.6 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M234.2 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M248.8 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M263.4 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M278.1 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M292.7 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M307.3 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M321.9 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M336.5 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M219.6 483.7H336.5" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#eden-3f-a)"/>
+<path d="M369.4 433.5H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 447.9H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 462.2H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 476.5H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 490.8H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 505.2H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 519.5H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M369.4 533.8H447.8" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M408.6 533.8V433.5" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#eden-3f-a)"/>
+<path d="M291.1 353.1H323.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M291.1 353.1L291.1 320.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M323.8 353.1A32.6 32.6 0 0 0 291.1 320.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M460.8 353.1H493.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M460.8 353.1L460.8 320.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M493.5 353.1A32.6 32.6 0 0 0 460.8 320.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M552.2 196.4V229.1" stroke="#3d5c94" stroke-width="4"/>
+<path d="M552.2 196.4L584.9 196.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M552.2 229.1A32.6 32.6 0 0 0 584.9 196.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M265 405.3H297.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M265 405.3L265 438" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M297.6 405.3A32.6 32.6 0 0 1 265 438" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M395.6 405.3H428.2" stroke="#3d5c94" stroke-width="4"/>
+<path d="M395.6 405.3L395.6 438" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M428.2 405.3A32.6 32.6 0 0 1 395.6 438" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M578.3 405.3H617.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M578.3 405.3L578.3 444.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M617.5 405.3A39.2 39.2 0 0 1 578.3 444.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M212.8 92L395.6 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M212.8 89.4H395.6" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M212.8 92H395.6" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M212.8 94.6H395.6" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M578.3 92L787.2 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M578.3 89.4H787.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M578.3 92H787.2" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M578.3 94.6H787.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M813.3 118.1L813.3 327" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M810.7 118.1V327" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M813.3 118.1V327" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M815.9 118.1V327" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M473.9 562L787.2 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M473.9 559.4H787.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M473.9 562H787.2" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M473.9 564.6H787.2" stroke="#eef3fb" stroke-width="1.1"/>
+<text x="304.2" y="219.6" text-anchor="middle" class="rn" font-size="15">응접실</text>
+<text x="304.2" y="236.6" text-anchor="middle" class="ra">360 m²</text>
+<text x="486.9" y="219.6" text-anchor="middle" class="rn" font-size="15">비서실</text>
+<text x="486.9" y="236.6" text-anchor="middle" class="ra">200 m²</text>
+<text x="682.8" y="219.6" text-anchor="middle" class="rn" font-size="15">이사실</text>
+<text x="682.8" y="236.6" text-anchor="middle" class="ra">400 m²</text>
+<text x="500" y="383.2" text-anchor="middle" class="cr">복도</text>
+<rect x="246.5" y="473.7" width="63.1" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="278.1" y="488.2" text-anchor="middle" class="rn st" font-size="12.5">옥상 출입</text>
+<rect x="391.4" y="409.4" width="34.5" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="408.6" y="423.9" text-anchor="middle" class="rn st" font-size="12.5">계단</text>
+<text x="630.6" y="480.7" text-anchor="middle" class="rn" font-size="15">회의실</text>
+<text x="630.6" y="497.7" text-anchor="middle" class="ra">336 m²</text>
+<path d="M186.7 62H813.3M186.7 55v14M813.3 55v14M181.7 67l10 -10M808.3 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">48 m</text>
+<path d="M156.7 92V562M149.7 92h14M149.7 562h14M151.7 97l10 -10M151.7 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(147.7 327) rotate(-90)" text-anchor="middle" class="dm">36 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="65.3" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="65.3" y="0" width="65.3" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="130.6" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">에덴 본관</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">3층 평면도 · 임원</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">ED-3F</text></g>
+</g>
+<g class="hits"><rect class="hit" x="186.7" y="92" width="235" height="261.1" data-k="eden-3f-recep" tabindex="0" role="button" aria-label="응접실"/><rect class="hit" x="421.7" y="92" width="130.6" height="261.1" data-k="eden-3f-secy" tabindex="0" role="button" aria-label="비서실"/><rect class="hit" x="552.2" y="92" width="261.1" height="261.1" data-k="eden-3f-exec" tabindex="0" role="button" aria-label="이사실"/><rect class="hit" x="186.7" y="405.3" width="182.8" height="156.7" data-k="eden-3f-roofup" tabindex="0" role="button" aria-label="옥상 출입"/><rect class="hit" x="447.8" y="405.3" width="365.6" height="156.7" data-k="eden-3f-meet" tabindex="0" role="button" aria-label="회의실"/></g></svg></div><div class="fl" data-f="eden-rf" hidden><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="에덴 본관 옥상 평면도 · 헬기장" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="eden-rf-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="eden-rf-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="eden-rf-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="eden-rf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="eden-rf-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#eden-rf-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="395.6" y="92" width="417.8" height="470" fill="none" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="186.7" y="92" width="182.8" height="182.8" fill="none" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="186.7" y="405.3" width="182.8" height="156.7" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="186.7" y="92" width="626.7" height="470" fill="none" stroke="#eef3fb" stroke-width="3"/><rect x="186.7" y="92" width="626.7" height="470" fill="none" stroke="#eef3fb" stroke-width="1" transform="translate(0 0)" stroke-dasharray="2 4"/>
+<path d="M219.6 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M234.2 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M248.8 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M263.4 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M278.1 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M292.7 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M307.3 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M321.9 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M336.5 405.3V562" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M219.6 483.7H336.5" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#eden-rf-a)"/>
+<path d="M265 405.3H297.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M265 405.3L265 372.7" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M297.6 405.3A32.6 32.6 0 0 0 265 372.7" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<circle cx="604.4" cy="327" r="169.7" fill="none" stroke="#eef3fb" stroke-width="3"/><circle cx="604.4" cy="327" r="135.8" fill="none" stroke="#eef3fb" stroke-width="1" stroke-dasharray="6 5"/><text x="604.4" y="374.5" text-anchor="middle" class="hpad" font-size="135.8">H</text>
+<rect x="246.5" y="473.7" width="63.1" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="278.1" y="488.2" text-anchor="middle" class="rn st" font-size="12.5">옥상 출입</text>
+<text x="278.1" y="188.4" text-anchor="middle" class="rn" font-size="15">설비</text>
+<text x="604.4" y="518.7" text-anchor="middle" class="rn" font-size="15">헬기장</text>
+<path d="M186.7 62H813.3M186.7 55v14M813.3 55v14M181.7 67l10 -10M808.3 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">48 m</text>
+<path d="M156.7 92V562M149.7 92h14M149.7 562h14M151.7 97l10 -10M151.7 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(147.7 327) rotate(-90)" text-anchor="middle" class="dm">36 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="65.3" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="65.3" y="0" width="65.3" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="130.6" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">에덴 본관</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">옥상 평면도 · 헬기장</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">ED-RF</text></g>
+</g>
+<g class="hits"><rect class="hit" x="395.6" y="92" width="417.8" height="470" data-k="eden-rf-pad" tabindex="0" role="button" aria-label="헬기장"/><rect class="hit" x="186.7" y="405.3" width="182.8" height="156.7" data-k="eden-rf-hut" tabindex="0" role="button" aria-label="옥상 출입"/><rect class="hit" x="186.7" y="92" width="182.8" height="182.8" data-k="eden-rf-hvac" tabindex="0" role="button" aria-label="설비"/></g></svg></div></div>
+      <div class="info" aria-live="polite"><p class="info-h"><span class="in">방을 고르세요</span><span class="ir"></span></p><p class="it">방 위에 마우스를 올리거나 누르면 설명이 나옵니다.</p><p class="is op-note" hidden></p></div>
+    </figure>
+    <table class="rooms" data-f="eden-1f"><caption>1층 방 목록</caption><tbody><tr><th scope="row">출동 대기실</th><td>경비원이 출동을 기다리는 곳. 차량 통로와 바로 이어집니다.</td></tr><tr><th scope="row">장비실 <span class="tag">출입 제한</span></th><td>방탄복, 무전기, 휴대용 칩 판독기를 두는 곳.</td></tr><tr><th scope="row">무기고 <span class="tag">출입 제한</span></th><td>잠긴 방. 열쇠와 칩 인증이 둘 다 있어야 열립니다.</td></tr><tr><th scope="row">구금실 <span class="tag">출입 제한</span></th><td>검문소에서 붙잡은 사람을 잠시 가둬 두는 방. 칩이 없는 사람은 여기서 경찰에 넘겨집니다.</td></tr><tr><th scope="row">차량 통로</th><td>본관을 지나 경비 차량 주차장으로 나가는 통로.</td></tr><tr><th scope="row">신원 조회 창구</th><td>방문자의 칩을 읽고 출입을 허가하는 창구.</td></tr><tr><th scope="row">로비</th><td>남쪽 정문으로 들어오면 바로 보이는 곳.</td></tr></tbody></table><table class="rooms" data-f="eden-2f" hidden><caption>2층 방 목록</caption><tbody><tr><th scope="row">관제실</th><td>도시 검문소 네 곳의 화면과 칩 조회 결과가 모이는 곳. 밤낮없이 사람이 앉아 있습니다.</td></tr><tr><th scope="row">통신실</th><td>출동 차량과 검문소에 지시를 보내는 곳.</td></tr><tr><th scope="row">서버실 <span class="tag">출입 제한</span></th><td>검문소에서 읽은 칩 기록이 쌓이는 곳.</td></tr><tr><th scope="row">브리핑실</th><td>출동 전에 경비원을 모으는 방.</td></tr><tr><th scope="row">사무실</th><td>일반 직원 사무실.</td></tr></tbody></table><table class="rooms" data-f="eden-3f" hidden><caption>3층 방 목록</caption><tbody><tr><th scope="row">응접실</th><td>손님을 맞는 방. 홀턴 쪽 사람들이 주로 찾아옵니다.</td></tr><tr><th scope="row">비서실</th><td>이사실로 가려면 이 방을 지나야 합니다.</td></tr><tr><th scope="row">이사실</th><td>이사의 방. 동쪽 창으로 성벽 너머 홀턴이 보입니다.</td></tr><tr><th scope="row">옥상 출입</th><td>헬기장으로 올라가는 계단.</td></tr><tr><th scope="row">회의실</th><td>임원 회의실.</td></tr></tbody></table><table class="rooms" data-f="eden-rf" hidden><caption>옥상 방 목록</caption><tbody><tr><th scope="row">헬기장</th><td>지도에 그려진 옥상 헬기장. 이사와 손님이 홀턴을 거치지 않고 드나듭니다.</td></tr><tr><th scope="row">옥상 출입</th><td>3층에서 올라오는 계단실.</td></tr><tr><th scope="row">설비</th><td>냉각기와 안테나.</td></tr></tbody></table>
+  </section>
+  <section class="bld" role="tabpanel" id="p-bohoso" aria-labelledby="t-bohoso" hidden>
+    <div class="bhead">
+      <div><h2>아동 보호소</h2><p class="where">쓰레기 처리장 바로 옆 · <span class="mono">○○○○</span> 칩 검사 0/4</p></div>
+      <div class="seg" role="group" aria-label="보호소 층 고르기"><button type="button" data-f="bohoso-1f" aria-pressed="true">1층</button><button type="button" data-f="bohoso-2f" aria-pressed="false">2층</button></div>
+    </div>
+    <p class="intro">버려진 아이들이 보내지는 시설입니다. 처리장 바로 옆이라 다들 쓰레기통이라 부릅니다. 혁명군 모두가 어린 시절을 이곳에서 보냈습니다. 빗금 친 방은 아이들에게 잠겨 있는 곳입니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <figure class="sheet">
+      <div class="scroll"><div class="fl" data-f="bohoso-1f"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="아동 보호소 1층 평면도" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="bohoso-1f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="bohoso-1f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="bohoso-1f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="bohoso-1f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="bohoso-1f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#bohoso-1f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="362.1" y="92" width="112.8" height="150.4" fill="url(#bohoso-1f-h)"/>
+<rect x="637.9" y="92" width="112.8" height="150.4" fill="url(#bohoso-1f-h)"/>
+<rect x="550.1" y="280" width="200.5" height="162.9" fill="url(#bohoso-1f-h)"/>
+<rect x="249.3" y="442.9" width="300.8" height="100.3" fill="none" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="550.1" y="442.9" width="200.5" height="100.3" fill="none" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="249.3" y="92" width="112.8" height="150.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="362.1" y="92" width="112.8" height="150.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="474.9" y="92" width="112.8" height="150.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="587.7" y="92" width="50.1" height="150.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="637.9" y="92" width="112.8" height="150.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="249.3" y="242.4" width="501.3" height="37.6" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="249.3" y="280" width="200.5" height="162.9" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="449.9" y="280" width="100.3" height="162.9" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="550.1" y="280" width="200.5" height="162.9" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="249.3" y="92" width="501.3" height="350.9" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="249.3" y="92" width="501.3" height="350.9" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M587.7 119.1H637.9" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M587.7 132.8H637.9" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M587.7 146.6H637.9" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M587.7 160.3H637.9" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M587.7 174.1H637.9" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M587.7 187.8H637.9" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M587.7 201.6H637.9" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M587.7 215.3H637.9" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M612.8 215.3V119.1" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#bohoso-1f-a)"/>
+<path d="M286.9 92H324.5" stroke="#3d5c94" stroke-width="9"/>
+<path d="M286.9 92L286.9 129.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M324.5 92A37.6 37.6 0 0 1 286.9 129.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M299.5 242.4H324.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M299.5 242.4L299.5 217.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M324.5 242.4A25.1 25.1 0 0 0 299.5 217.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M399.7 242.4H424.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M399.7 242.4L399.7 217.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M424.8 242.4A25.1 25.1 0 0 0 399.7 217.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M512.5 242.4H537.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M512.5 242.4L512.5 217.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M537.6 242.4A25.1 25.1 0 0 0 512.5 217.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M675.5 242.4H700.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M675.5 242.4L675.5 217.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M700.5 242.4A25.1 25.1 0 0 0 675.5 217.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M324.5 280H355.9" stroke="#3d5c94" stroke-width="4"/>
+<path d="M324.5 280L324.5 311.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M355.9 280A31.3 31.3 0 0 1 324.5 311.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M474.9 280H500" stroke="#3d5c94" stroke-width="4"/>
+<path d="M474.9 280L474.9 305.1" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M500 280A25.1 25.1 0 0 1 474.9 305.1" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M587.7 280H612.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M587.7 280L587.7 305.1" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M612.8 280A25.1 25.1 0 0 1 587.7 305.1" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M299.5 442.9H330.8" stroke="#3d5c94" stroke-width="9"/>
+<path d="M299.5 442.9L299.5 411.6" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M330.8 442.9A31.3 31.3 0 0 0 299.5 411.6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M600.3 442.9H713.1" stroke="#3d5c94" stroke-width="9"/>
+<path d="M600.3 442.9H713.1" stroke="#eef3fb" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M374.7 92L462.4 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M374.7 89.4H462.4" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M374.7 92H462.4" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M374.7 94.6H462.4" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M487.5 92L575.2 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M487.5 89.4H575.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M487.5 92H575.2" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M487.5 94.6H575.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M249.3 305.1L249.3 417.9" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M246.7 305.1V417.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M249.3 305.1V417.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M251.9 305.1V417.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M750.7 117.1L750.7 217.3" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M748.1 117.1V217.3" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M750.7 117.1V217.3" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M753.3 117.1V217.3" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M362.1 442.9L437.3 442.9" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M362.1 440.3H437.3" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M362.1 442.9H437.3" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M362.1 445.5H437.3" stroke="#eef3fb" stroke-width="1.1"/>
+<circle cx="462.4" cy="493.1" r="11" fill="#3d5c94" stroke="#eef3fb" stroke-width="2.4"/><path d="M456.4 493.1h12M462.4 487.1v12" stroke="#eef3fb" stroke-width="1.2"/>
+<polyline points="249.3,543.2 550.1,543.2" fill="none" stroke="#eef3fb" stroke-width="2.2" stroke-dasharray="10 3 2 3"/>
+<text x="399.7" y="525.7" text-anchor="middle" class="nt">담 너머 쓰레기 처리장</text>
+<polyline points="650.4,493.1 650.4,562" fill="none" stroke="#eef3fb" stroke-width="2" marker-end="url(#bohoso-1f-a)"/>
+<text x="650.4" y="580" text-anchor="middle" class="nt">뒷길</text>
+<text x="305.7" y="164.2" text-anchor="middle" class="rn" font-size="15">정문·면회실</text>
+<text x="305.7" y="181.2" text-anchor="middle" class="ra">108 m²</text>
+<text x="418.5" y="164.2" text-anchor="middle" class="rn" font-size="15">사무실</text>
+<text x="418.5" y="181.2" text-anchor="middle" class="ra">108 m²</text>
+<text x="531.3" y="164.2" text-anchor="middle" class="rn" font-size="15">의무실</text>
+<text x="531.3" y="181.2" text-anchor="middle" class="ra">108 m²</text>
+<rect x="595.5" y="95.5" width="34.5" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="612.8" y="110" text-anchor="middle" class="rn st" font-size="12.5">계단</text>
+<text x="694.3" y="164.2" text-anchor="middle" class="rn" font-size="15">주방</text>
+<text x="694.3" y="181.2" text-anchor="middle" class="ra">108 m²</text>
+<text x="500" y="265.2" text-anchor="middle" class="cr">복도</text>
+<text x="349.6" y="358.5" text-anchor="middle" class="rn" font-size="15">식당</text>
+<text x="349.6" y="375.5" text-anchor="middle" class="ra">208 m²</text>
+<text x="500" y="358.5" text-anchor="middle" class="rn" font-size="15">세탁실</text>
+<text x="500" y="375.5" text-anchor="middle" class="ra">104 m²</text>
+<text x="650.4" y="358.5" text-anchor="middle" class="rn" font-size="15">차고</text>
+<text x="650.4" y="375.5" text-anchor="middle" class="ra">208 m²</text>
+<text x="399.7" y="498.1" text-anchor="middle" class="rn" font-size="15">뒷마당</text>
+<text x="650.4" y="498.1" text-anchor="middle" class="rn" font-size="15">차 나가는 길</text>
+<path d="M249.3 62H750.7M249.3 55v14M750.7 55v14M244.3 67l10 -10M745.7 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">40 m</text>
+<path d="M219.3 92V442.9M212.3 92h14M212.3 442.9h14M214.3 97l10 -10M214.3 447.9l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(210.3 267.5) rotate(-90)" text-anchor="middle" class="dm">28 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="62.7" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="62.7" y="0" width="62.7" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="125.3" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">아동 보호소</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">1층 평면도</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">CS-1F</text></g>
+</g>
+<g class="hits"><rect class="hit" x="249.3" y="92" width="112.8" height="150.4" data-k="bohoso-1f-visit" tabindex="0" role="button" aria-label="정문·면회실"/><rect class="hit" x="362.1" y="92" width="112.8" height="150.4" data-k="bohoso-1f-boff" tabindex="0" role="button" aria-label="사무실, 출입 제한"/><rect class="hit" x="474.9" y="92" width="112.8" height="150.4" data-k="bohoso-1f-med" tabindex="0" role="button" aria-label="의무실"/><rect class="hit" x="249.3" y="280" width="200.5" height="162.9" data-k="bohoso-1f-dine" tabindex="0" role="button" aria-label="식당"/><rect class="hit" x="550.1" y="280" width="200.5" height="162.9" data-k="bohoso-1f-garage" tabindex="0" role="button" aria-label="차고, 출입 제한"/><rect class="hit" x="249.3" y="442.9" width="300.8" height="100.3" data-k="bohoso-1f-yard" tabindex="0" role="button" aria-label="뒷마당"/><rect class="hit" x="550.1" y="442.9" width="200.5" height="100.3" data-k="bohoso-1f-drive" tabindex="0" role="button" aria-label="차 나가는 길"/></g></svg></div><div class="fl" data-f="bohoso-2f" hidden><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="아동 보호소 2층 평면도 · 침실" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="bohoso-2f-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="bohoso-2f-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="bohoso-2f-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="bohoso-2f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="bohoso-2f-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#bohoso-2f-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="684.6" y="92" width="151.1" height="201.4" fill="url(#bohoso-2f-h)"/>
+<rect x="533.6" y="343.8" width="134.3" height="218.2" fill="url(#bohoso-2f-h)"/>
+<rect x="667.9" y="343.8" width="167.9" height="218.2" fill="url(#bohoso-2f-h)"/>
+<rect x="164.3" y="92" width="218.2" height="201.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="382.5" y="92" width="235" height="201.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="617.5" y="92" width="67.1" height="201.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="684.6" y="92" width="151.1" height="201.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="164.3" y="293.4" width="671.4" height="50.4" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="164.3" y="343.8" width="235" height="218.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="399.3" y="343.8" width="134.3" height="218.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="533.6" y="343.8" width="134.3" height="218.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="667.9" y="343.8" width="167.9" height="218.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="164.3" y="92" width="671.4" height="470" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="164.3" y="92" width="671.4" height="470" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M617.5 128.3H684.6" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M617.5 146.7H684.6" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M617.5 165.1H684.6" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M617.5 183.5H684.6" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M617.5 201.9H684.6" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M617.5 220.3H684.6" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M617.5 238.8H684.6" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M617.5 257.2H684.6" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M651.1 257.2V128.3" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#bohoso-2f-a)"/>
+<path d="M248.2 293.4H281.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M248.2 293.4L248.2 259.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M281.8 293.4A33.6 33.6 0 0 0 248.2 259.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M466.4 293.4H500" stroke="#3d5c94" stroke-width="4"/>
+<path d="M466.4 293.4L466.4 259.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M500 293.4A33.6 33.6 0 0 0 466.4 259.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M634.3 293.4H667.9" stroke="#3d5c94" stroke-width="4"/>
+<path d="M634.3 293.4L634.3 259.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M667.9 293.4A33.6 33.6 0 0 0 634.3 259.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M718.2 293.4H751.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M718.2 293.4L718.2 259.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M751.8 293.4A33.6 33.6 0 0 0 718.2 259.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M265 343.8H298.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M265 343.8L265 377.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M298.6 343.8A33.6 33.6 0 0 1 265 377.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M449.6 343.8H483.2" stroke="#3d5c94" stroke-width="4"/>
+<path d="M449.6 343.8L449.6 377.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M483.2 343.8A33.6 33.6 0 0 1 449.6 377.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M583.9 343.8H617.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M583.9 343.8L583.9 377.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M617.5 343.8A33.6 33.6 0 0 1 583.9 377.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M735 343.8H768.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M735 343.8L735 377.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M768.6 343.8A33.6 33.6 0 0 1 735 377.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M197.9 92L348.9 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M197.9 89.4H348.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M197.9 92H348.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M197.9 94.6H348.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M416.1 92L583.9 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M416.1 89.4H583.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M416.1 92H583.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M416.1 94.6H583.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M164.3 377.4L164.3 528.4" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M161.7 377.4V528.4" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M164.3 377.4V528.4" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M166.9 377.4V528.4" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M197.9 562L365.7 562" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M197.9 559.4H365.7" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M197.9 562H365.7" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M197.9 564.6H365.7" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M835.7 125.6L835.7 259.9" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M833.1 125.6V259.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M835.7 125.6V259.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M838.3 125.6V259.9" stroke="#eef3fb" stroke-width="1.1"/>
+<text x="273.4" y="189.7" text-anchor="middle" class="rn" font-size="15">침실 A</text>
+<text x="273.4" y="206.7" text-anchor="middle" class="ra">156 m²</text>
+<text x="500" y="189.7" text-anchor="middle" class="rn" font-size="15">침실 B</text>
+<text x="500" y="206.7" text-anchor="middle" class="ra">168 m²</text>
+<rect x="633.8" y="100.1" width="34.5" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="651.1" y="114.6" text-anchor="middle" class="rn st" font-size="12.5">계단</text>
+<text x="760.2" y="189.7" text-anchor="middle" class="rn" font-size="15">감독실</text>
+<text x="760.2" y="206.7" text-anchor="middle" class="ra">108 m²</text>
+<text x="500" y="322.6" text-anchor="middle" class="cr">복도</text>
+<text x="281.8" y="449.9" text-anchor="middle" class="rn" font-size="15">침실 C</text>
+<text x="281.8" y="466.9" text-anchor="middle" class="ra">182 m²</text>
+<text x="466.4" y="449.9" text-anchor="middle" class="rn" font-size="15">세면장</text>
+<text x="466.4" y="466.9" text-anchor="middle" class="ra">104 m²</text>
+<text x="600.7" y="449.9" text-anchor="middle" class="rn" font-size="15">기록실</text>
+<text x="600.7" y="466.9" text-anchor="middle" class="ra">104 m²</text>
+<text x="751.8" y="449.9" text-anchor="middle" class="rn" font-size="15">창고</text>
+<text x="751.8" y="466.9" text-anchor="middle" class="ra">130 m²</text>
+<path d="M164.3 62H835.7M164.3 55v14M835.7 55v14M159.3 67l10 -10M830.7 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">40 m</text>
+<path d="M134.3 92V562M127.3 92h14M127.3 562h14M129.3 97l10 -10M129.3 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(125.3 327) rotate(-90)" text-anchor="middle" class="dm">28 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="83.9" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="83.9" y="0" width="83.9" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="167.9" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">아동 보호소</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">2층 평면도 · 침실</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">CS-2F</text></g>
+</g>
+<g class="hits"><rect class="hit" x="164.3" y="92" width="218.2" height="201.4" data-k="bohoso-2f-bedA" tabindex="0" role="button" aria-label="침실 A"/><rect class="hit" x="382.5" y="92" width="235" height="201.4" data-k="bohoso-2f-bedB" tabindex="0" role="button" aria-label="침실 B"/><rect class="hit" x="684.6" y="92" width="151.1" height="201.4" data-k="bohoso-2f-watch" tabindex="0" role="button" aria-label="감독실, 출입 제한"/><rect class="hit" x="164.3" y="343.8" width="235" height="218.2" data-k="bohoso-2f-bedC" tabindex="0" role="button" aria-label="침실 C"/><rect class="hit" x="399.3" y="343.8" width="134.3" height="218.2" data-k="bohoso-2f-bath" tabindex="0" role="button" aria-label="세면장"/><rect class="hit" x="533.6" y="343.8" width="134.3" height="218.2" data-k="bohoso-2f-brec" tabindex="0" role="button" aria-label="기록실, 출입 제한"/></g></svg></div></div>
+      <div class="info" aria-live="polite"><p class="info-h"><span class="in">방을 고르세요</span><span class="ir"></span></p><p class="it">방 위에 마우스를 올리거나 누르면 설명이 나옵니다.</p><p class="is op-note" hidden></p></div>
+    </figure>
+    <table class="rooms" data-f="bohoso-1f"><caption>1층 방 목록</caption><tbody><tr><th scope="row">정문·면회실</th><td>바깥 사람을 만날 수 있는 유일한 방.</td></tr><tr><th scope="row">사무실 <span class="tag">출입 제한</span></th><td>원장과 직원의 사무실.</td></tr><tr><th scope="row">의무실</th><td>아이들의 기억칩을 검사하는 곳.</td></tr><tr><th scope="row">식당</th><td>아이들이 모여 밥을 먹는 곳. 식사 때 물은 정해진 양만 나옵니다.</td></tr><tr><th scope="row">차고 <span class="tag">출입 제한</span></th><td>뒷문으로 차가 드나드는 곳.</td></tr><tr><th scope="row">뒷마당</th><td>담 너머가 쓰레기 처리장입니다. 하수도 맨홀이 하나 있습니다.</td></tr><tr><th scope="row">차 나가는 길</th><td>차고에서 뒷길로 나가는 길.</td></tr></tbody></table><table class="rooms" data-f="bohoso-2f" hidden><caption>2층 방 목록</caption><tbody><tr><th scope="row">침실 A</th><td>여러 아이가 함께 자는 방. 침대가 두 줄로 붙어 있습니다.</td></tr><tr><th scope="row">침실 B</th><td>침실 A와 같은 방.</td></tr><tr><th scope="row">감독실 <span class="tag">출입 제한</span></th><td>밤에 아이들을 지키는 직원 방. 창으로 복도가 한눈에 보입니다.</td></tr><tr><th scope="row">침실 C</th><td>가장 어린 아이들이 자는 방.</td></tr><tr><th scope="row">세면장</th><td>물이 귀해서 정해진 시간에만 물이 나옵니다.</td></tr><tr><th scope="row">기록실 <span class="tag">출입 제한</span></th><td>아이들의 칩 등록 기록을 두는 방.</td></tr></tbody></table>
+  </section>
+  <section class="bld" role="tabpanel" id="p-base" aria-labelledby="t-base" hidden>
+    <div class="bhead">
+      <div><h2>혁명군 거점</h2><p class="where">공업지구 폐공장 지하 · <span class="mono">없음</span> 칩 검사 없음</p></div>
+      <div class="seg" role="group" aria-label="거점 층 고르기"><button type="button" data-f="base-gf" aria-pressed="true">지상</button><button type="button" data-f="base-b1" aria-pressed="false">지하</button></div>
+    </div>
+    <p class="intro">겉으로는 멈춘 공장입니다. 기계 밑 해치로 내려가면 혁명군이 사는 지하가 나옵니다. 칩 검사가 닿지 않고, 하수도로 도시 곳곳과 이어집니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <figure class="sheet">
+      <div class="scroll"><div class="fl" data-f="base-gf"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="혁명군 거점 지상 평면도 · 폐공장" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="base-gf-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="base-gf-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="base-gf-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="base-gf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="base-gf-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#base-gf-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="624.4" y="451.4" width="221.2" height="110.6" fill="none" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="154.4" y="92" width="470" height="470" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="624.4" y="92" width="221.2" height="165.9" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="624.4" y="257.9" width="221.2" height="193.5" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="154.4" y="92" width="691.2" height="470" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="154.4" y="92" width="691.2" height="470" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M845.6 285.5V423.8" stroke="#3d5c94" stroke-width="9"/>
+<path d="M845.6 285.5V423.8" stroke="#eef3fb" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M624.4 147.3V181.9" stroke="#3d5c94" stroke-width="4"/>
+<path d="M624.4 147.3L589.9 147.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M624.4 181.9A34.6 34.6 0 0 1 589.9 147.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M624.4 327V368.5" stroke="#3d5c94" stroke-width="4"/>
+<path d="M624.4 327L582.9 327" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M624.4 368.5A41.5 41.5 0 0 1 582.9 327" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M320.3 562H361.8" stroke="#3d5c94" stroke-width="9"/>
+<path d="M320.3 562L320.3 520.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M361.8 562A41.5 41.5 0 0 0 320.3 520.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M652.1 92L817.9 92" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M652.1 89.4H817.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M652.1 92H817.9" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M652.1 94.6H817.9" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M845.6 119.6L845.6 230.2" stroke="#3d5c94" stroke-width="7.5"/>
+<path d="M843 119.6V230.2" stroke="#eef3fb" stroke-width="1.1"/>
+<path d="M845.6 119.6V230.2" stroke="#eef3fb" stroke-width="0.7"/>
+<path d="M848.2 119.6V230.2" stroke="#eef3fb" stroke-width="1.1"/>
+<rect x="195.9" y="147.3" width="124.4" height="69.1" fill="#2f4c80" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="195.9" y="285.5" width="124.4" height="69.1" fill="#2f4c80" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="195.9" y="437.6" width="124.4" height="69.1" fill="#2f4c80" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="430.9" y="133.5" width="152.1" height="55.3" fill="#2f4c80" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="430.9" y="465.2" width="152.1" height="55.3" fill="#2f4c80" stroke="#eef3fb" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="514.6" y="355.5" width="26" height="26" fill="#3d5c94" stroke="#eef3fb" stroke-width="2.4"/><path d="M514.6 355.5l26 26M540.6 355.5l-26 26" stroke="#eef3fb" stroke-width="1.2"/>
+<text x="527.6" y="398.5" text-anchor="middle" class="nt">해치 → 지하</text>
+<path d="M160.4 168H618.4" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="14 6" stroke-opacity=".55"/>
+<path d="M160.4 244.1H618.4" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="14 6" stroke-opacity=".55"/>
+<path d="M160.4 320.1H618.4" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="14 6" stroke-opacity=".55"/>
+<path d="M160.4 396.1H618.4" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="14 6" stroke-opacity=".55"/>
+<path d="M160.4 472.1H618.4" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="14 6" stroke-opacity=".55"/>
+<path d="M160.4 548.2H618.4" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="14 6" stroke-opacity=".55"/>
+<text x="389.4" y="324" text-anchor="middle" class="rn" font-size="15">공장 홀</text>
+<text x="389.4" y="341" text-anchor="middle" class="ra">1156 m²</text>
+<text x="735" y="171.9" text-anchor="middle" class="rn" font-size="15">옛 사무실</text>
+<text x="735" y="188.9" text-anchor="middle" class="ra">192 m²</text>
+<text x="735" y="351.6" text-anchor="middle" class="rn" font-size="15">하역장</text>
+<text x="735" y="368.6" text-anchor="middle" class="ra">224 m²</text>
+<text x="735" y="511.7" text-anchor="middle" class="rn" font-size="15">빗물 탱크</text>
+<path d="M154.4 62H845.6M154.4 55v14M845.6 55v14M149.4 67l10 -10M840.6 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="500" y="55" text-anchor="middle" class="dm">50 m</text>
+<path d="M124.4 92V562M117.4 92h14M117.4 562h14M119.4 97l10 -10M119.4 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(115.4 327) rotate(-90)" text-anchor="middle" class="dm">34 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="69.1" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="69.1" y="0" width="69.1" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="138.2" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">혁명군 거점</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">지상 평면도 · 폐공장</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">RV-GF</text></g>
+</g>
+<g class="hits"><rect class="hit" x="154.4" y="92" width="470" height="470" data-k="base-gf-fhall" tabindex="0" role="button" aria-label="공장 홀"/><rect class="hit" x="624.4" y="92" width="221.2" height="165.9" data-k="base-gf-foff" tabindex="0" role="button" aria-label="옛 사무실"/><rect class="hit" x="624.4" y="257.9" width="221.2" height="193.5" data-k="base-gf-load" tabindex="0" role="button" aria-label="하역장"/><rect class="hit" x="624.4" y="451.4" width="221.2" height="110.6" data-k="base-gf-rain" tabindex="0" role="button" aria-label="빗물 탱크"/></g></svg></div><div class="fl" data-f="base-b1" hidden><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="혁명군 거점 지하 평면도 · 거점" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="base-b1-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="base-b1-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="base-b1-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="base-b1-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="base-b1-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#base-b1-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<rect x="123.3" y="92" width="221.2" height="193.5" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="344.5" y="92" width="193.5" height="193.5" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="538" y="92" width="193.5" height="193.5" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="731.5" y="92" width="82.9" height="193.5" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="123.3" y="285.5" width="691.2" height="55.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="123.3" y="340.8" width="165.9" height="221.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="289.2" y="340.8" width="110.6" height="221.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="399.8" y="340.8" width="138.2" height="221.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="538" y="340.8" width="69.1" height="221.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="607.1" y="340.8" width="207.4" height="221.2" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="123.3" y="92" width="691.2" height="470" fill="none" stroke="#eef3fb" stroke-width="8"/><rect x="123.3" y="92" width="691.2" height="470" fill="none" stroke="#3d5c94" stroke-width="3.4"/>
+<path d="M538 380.6H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 396.4H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 412.1H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 427.8H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 443.5H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 459.3H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 475H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 490.7H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 506.5H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M538 522.2H607.1" stroke="#eef3fb" stroke-width=".9" stroke-opacity=".75"/>
+<path d="M572.6 522.2V380.6" stroke="#eef3fb" stroke-width="1.6" marker-end="url(#base-b1-a)"/>
+<path d="M220.1 285.5H254.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M220.1 285.5L220.1 251" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M254.6 285.5A34.6 34.6 0 0 0 220.1 251" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M427.4 285.5H455.1" stroke="#3d5c94" stroke-width="4"/>
+<path d="M427.4 285.5L427.4 257.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M455.1 285.5A27.6 27.6 0 0 0 427.4 257.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M621 285.5H648.6" stroke="#3d5c94" stroke-width="4"/>
+<path d="M621 285.5L621 257.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M648.6 285.5A27.6 27.6 0 0 0 621 257.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M759.2 285.5H786.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M759.2 285.5L759.2 257.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M786.8 285.5A27.6 27.6 0 0 0 759.2 257.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M178.6 340.8H213.2" stroke="#3d5c94" stroke-width="4"/>
+<path d="M178.6 340.8L178.6 375.4" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M213.2 340.8A34.6 34.6 0 0 1 178.6 375.4" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M330.7 340.8H358.3" stroke="#3d5c94" stroke-width="4"/>
+<path d="M330.7 340.8L330.7 368.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M358.3 340.8A27.6 27.6 0 0 1 330.7 368.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M455.1 340.8H482.7" stroke="#3d5c94" stroke-width="4"/>
+<path d="M455.1 340.8L455.1 368.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M482.7 340.8A27.6 27.6 0 0 1 455.1 368.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M558.8 340.8H586.4" stroke="#3d5c94" stroke-width="4"/>
+<path d="M558.8 340.8L558.8 368.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M586.4 340.8A27.6 27.6 0 0 1 558.8 368.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M676.2 340.8H717.7" stroke="#3d5c94" stroke-width="4"/>
+<path d="M676.2 340.8L676.2 382.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M717.7 340.8A41.5 41.5 0 0 1 676.2 382.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M814.5 396.1V506.7" stroke="#3d5c94" stroke-width="9"/>
+<path d="M814.5 396.1V506.7" stroke="#eef3fb" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="814.5,451.4 876.7,451.4" fill="none" stroke="#eef3fb" stroke-width="2" marker-end="url(#base-b1-a)"/>
+<text x="886.7" y="456.4" text-anchor="start" class="nt">하수도</text>
+<text x="233.9" y="185.8" text-anchor="middle" class="rn" font-size="15">작전실</text>
+<text x="233.9" y="202.8" text-anchor="middle" class="ra">224 m²</text>
+<text x="441.2" y="185.8" text-anchor="middle" class="rn" font-size="15">숙소 A</text>
+<text x="441.2" y="202.8" text-anchor="middle" class="ra">196 m²</text>
+<text x="634.8" y="185.8" text-anchor="middle" class="rn" font-size="15">숙소 B</text>
+<text x="634.8" y="202.8" text-anchor="middle" class="ra">196 m²</text>
+<text x="773" y="185.8" text-anchor="middle" class="rn" font-size="15">P의 방</text>
+<text x="773" y="202.8" text-anchor="middle" class="ra">84 m²</text>
+<text x="468.9" y="317.2" text-anchor="middle" class="cr">복도</text>
+<text x="206.2" y="448.4" text-anchor="middle" class="rn" font-size="15">물 저장고</text>
+<text x="206.2" y="465.4" text-anchor="middle" class="ra">192 m²</text>
+<text x="344.5" y="448.4" text-anchor="middle" class="rn" font-size="15">식량 창고</text>
+<text x="344.5" y="465.4" text-anchor="middle" class="ra">128 m²</text>
+<text x="468.9" y="448.4" text-anchor="middle" class="rn" font-size="15">의무실</text>
+<text x="468.9" y="465.4" text-anchor="middle" class="ra">160 m²</text>
+<rect x="541" y="350.7" width="63.1" height="20" fill="#3d5c94" stroke="#eef3fb" stroke-width="1"/><text x="572.6" y="365.2" text-anchor="middle" class="rn st" font-size="12.5">해치 계단</text>
+<text x="710.8" y="448.4" text-anchor="middle" class="rn" font-size="15">하수도 연결 통로</text>
+<text x="710.8" y="465.4" text-anchor="middle" class="ra">240 m²</text>
+<path d="M123.3 62H814.5M123.3 55v14M814.5 55v14M118.3 67l10 -10M809.5 67l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text x="468.9" y="55" text-anchor="middle" class="dm">50 m</text>
+<path d="M93.3 92V562M86.3 92h14M86.3 562h14M88.3 97l10 -10M88.3 567l10 -10" stroke="#eef3fb" stroke-width="1.1"/><text transform="translate(84.3 327) rotate(-90)" text-anchor="middle" class="dm">34 m</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="69.1" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="69.1" y="0" width="69.1" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="138.2" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">혁명군 거점</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">지하 평면도 · 거점</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">RV-B1</text></g>
+</g>
+<g class="hits"><rect class="hit" x="123.3" y="92" width="221.2" height="193.5" data-k="base-b1-ops" tabindex="0" role="button" aria-label="작전실"/><rect class="hit" x="344.5" y="92" width="193.5" height="193.5" data-k="base-b1-dormA" tabindex="0" role="button" aria-label="숙소 A"/><rect class="hit" x="538" y="92" width="193.5" height="193.5" data-k="base-b1-dormB" tabindex="0" role="button" aria-label="숙소 B"/><rect class="hit" x="731.5" y="92" width="82.9" height="193.5" data-k="base-b1-proom" tabindex="0" role="button" aria-label="P의 방"/><rect class="hit" x="123.3" y="340.8" width="165.9" height="221.2" data-k="base-b1-water" tabindex="0" role="button" aria-label="물 저장고"/><rect class="hit" x="399.8" y="340.8" width="138.2" height="221.2" data-k="base-b1-rmed" tabindex="0" role="button" aria-label="의무실"/><rect class="hit" x="538" y="340.8" width="69.1" height="221.2" data-k="base-b1-hatchst" tabindex="0" role="button" aria-label="해치 계단"/><rect class="hit" x="607.1" y="340.8" width="207.4" height="221.2" data-k="base-b1-sewer" tabindex="0" role="button" aria-label="하수도 연결 통로"/></g></svg></div></div>
+      <div class="info" aria-live="polite"><p class="info-h"><span class="in">방을 고르세요</span><span class="ir"></span></p><p class="it">방 위에 마우스를 올리거나 누르면 설명이 나옵니다.</p><p class="is op-note" hidden></p></div>
+    </figure>
+    <table class="rooms" data-f="base-gf"><caption>지상 방 목록</caption><tbody><tr><th scope="row">공장 홀</th><td>멈춘 기계와 녹슨 컨베이어가 남은 넓은 홀. 톱날 지붕 창으로 빛이 듭니다. 기계 하나 밑에 지하로 가는 해치가 있습니다.</td></tr><tr><th scope="row">옛 사무실</th><td>창문이 깨진 사무실. 바깥 길을 지켜보는 자리로 씁니다.</td></tr><tr><th scope="row">하역장</th><td>예전에 트럭이 짐을 싣던 곳. 셔터는 녹슬어 반쯤 내려와 있습니다.</td></tr><tr><th scope="row">빗물 탱크</th><td>지붕 빗물을 받아 두는 탱크. 칩 없이 구할 수 있는 몇 안 되는 물입니다.</td></tr></tbody></table><table class="rooms" data-f="base-b1" hidden><caption>지하 방 목록</caption><tbody><tr><th scope="row">작전실</th><td>임무를 짜는 방. 벽에 도시 지도가 붙어 있습니다.</td></tr><tr><th scope="row">숙소 A</th><td>여럿이 함께 자는 방. 침대 대신 매트를 깔았습니다.</td></tr><tr><th scope="row">숙소 B</th><td>숙소 A와 같은 방.</td></tr><tr><th scope="row">P의 방</th><td>리더 P의 방. P는 바깥을 자주 오가서 비어 있을 때가 많습니다.</td></tr><tr><th scope="row">물 저장고</th><td>모아 둔 물. 칩이 없으면 급수소에서 물을 받을 수 없어서 늘 모자랍니다.</td></tr><tr><th scope="row">의무실</th><td>다친 사람을 돌보는 방. 병원에 갈 수 없어서 여기서 해결합니다.</td></tr><tr><th scope="row">해치 계단</th><td>공장 홀 기계 밑 해치로 올라가는 계단.</td></tr><tr><th scope="row">하수도 연결 통로</th><td>하수도로 이어지는 문. 보호소, 주택가, 해변 배수구까지 검사 없이 갈 수 있습니다.</td></tr></tbody></table>
+  </section>
+  <section class="bld" role="tabpanel" id="p-desal" aria-labelledby="t-desal" hidden>
+    <div class="bhead">
+      <div><h2>담수화 시설</h2><p class="where">부두 남쪽 반도 끝 · <span class="mono">●●●○</span> 칩 검사 3/4</p></div>
+      <div class="seg" role="group" aria-label="담수화 층 고르기"><button type="button" data-f="desal-site" aria-pressed="true">배치도</button></div>
+    </div>
+    <p class="intro">바닷물을 마실 물로 바꾸는 곳입니다. 안드로이드 기술에 물이 꼭 필요해서 이 시설이 도시의 목줄을 쥐고 있습니다. 만든 물은 홀턴과 공업지구로 먼저 갑니다. <a class="tomap" href="map.html">도시 지도에서 위치 보기</a></p>
+    <figure class="sheet">
+      <div class="scroll"><div class="fl" data-f="desal-site"><svg class="plan" viewBox="0 0 1000 720" role="group" aria-label="담수화 시설 배치도 · 물 흐름" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="desal-site-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef3fb" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="desal-site-h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#eef3fb" stroke-opacity=".38" stroke-width="1.6"/></pattern><pattern id="desal-site-w" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q6.5-6 13 0t13 0" fill="none" stroke="#eef3fb" stroke-opacity=".28" stroke-width="1.2"/></pattern><marker id="desal-site-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#eef3fb"/></marker><marker id="desal-site-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9fd3e6"/></marker></defs>
+<g aria-hidden="true"><rect width="1000" height="720" fill="#3d5c94"/><rect width="1000" height="720" fill="url(#desal-site-g)"/><rect x="14" y="14" width="972" height="692" fill="none" stroke="#eef3fb" stroke-width="2.4"/><rect x="20" y="20" width="960" height="680" fill="none" stroke="#eef3fb" stroke-width=".8"/>
+<polygon points="761.5,162 823.1,162 823.1,562 176.9,562 176.9,538.9 407.7,531.2 638.5,523.5 730.8,500.5 761.5,438.9 769.2,315.8" fill="#2f4c80"/><polygon points="761.5,162 823.1,162 823.1,562 176.9,562 176.9,538.9 407.7,531.2 638.5,523.5 730.8,500.5 761.5,438.9 769.2,315.8" fill="url(#desal-site-w)"/>
+<rect x="392.3" y="177.4" width="123.1" height="92.3" fill="url(#desal-site-h)"/>
+<rect x="176.9" y="300.5" width="46.2" height="107.7" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="238.5" y="177.4" width="123.1" height="92.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="392.3" y="177.4" width="123.1" height="92.3" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="238.5" y="392.8" width="107.7" height="107.7" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="376.9" y="377.4" width="138.5" height="138.5" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="546.2" y="377.4" width="107.7" height="123.1" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<rect x="669.2" y="392.8" width="76.9" height="76.9" fill="none" stroke="#eef3fb" stroke-width="2.2"/>
+<path d="M223.1 342.8V365.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M223.1 342.8L246.2 342.8" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M223.1 365.8A23.1 23.1 0 0 0 246.2 342.8" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M284.6 269.7H303.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M284.6 269.7L284.6 288.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M303.8 269.7A19.2 19.2 0 0 1 284.6 288.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M438.5 269.7H457.7" stroke="#3d5c94" stroke-width="4"/>
+<path d="M438.5 269.7L438.5 288.9" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M457.7 269.7A19.2 19.2 0 0 1 438.5 288.9" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M430.8 377.4H453.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M430.8 377.4L430.8 354.3" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M453.8 377.4A23.1 23.1 0 0 0 430.8 354.3" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M600 377.4H619.2" stroke="#3d5c94" stroke-width="4"/>
+<path d="M600 377.4L600 358.2" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M619.2 377.4A19.2 19.2 0 0 0 600 358.2" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M669.2 423.5V442.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M669.2 423.5L650 423.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M669.2 442.8A19.2 19.2 0 0 1 650 423.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<path d="M284.6 392.8H303.8" stroke="#3d5c94" stroke-width="4"/>
+<path d="M284.6 392.8L284.6 373.5" stroke="#eef3fb" stroke-width="1.5"/>
+<path d="M303.8 392.8A19.2 19.2 0 0 0 284.6 373.5" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/>
+<polyline points="223.1,162 746.2,162 761.5,315.8 753.8,438.9 723.1,492.8 638.5,515.8 407.7,523.5 223.1,531.2 223.1,408.2" fill="none" stroke="#eef3fb" stroke-width="2.2" stroke-dasharray="10 3 2 3"/>
+<polyline points="223.1,300.5 223.1,162" fill="none" stroke="#eef3fb" stroke-width="2.2" stroke-dasharray="10 3 2 3"/>
+<polyline points="792.3,454.3 746.2,454.3" fill="none" stroke="#eef3fb" stroke-width="7" stroke-linejoin="round"/><polyline points="792.3,454.3 746.2,454.3" fill="none" stroke="#9fd3e6" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#desal-site-aw)"/>
+<polyline points="669.2,454.3 653.8,454.3" fill="none" stroke="#eef3fb" stroke-width="7" stroke-linejoin="round"/><polyline points="669.2,454.3 653.8,454.3" fill="none" stroke="#9fd3e6" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#desal-site-aw)"/>
+<polyline points="546.2,469.7 515.4,469.7" fill="none" stroke="#eef3fb" stroke-width="7" stroke-linejoin="round"/><polyline points="546.2,469.7 515.4,469.7" fill="none" stroke="#9fd3e6" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#desal-site-aw)"/>
+<polyline points="376.9,469.7 346.2,469.7" fill="none" stroke="#eef3fb" stroke-width="7" stroke-linejoin="round"/><polyline points="376.9,469.7 346.2,469.7" fill="none" stroke="#9fd3e6" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#desal-site-aw)"/>
+<polyline points="292.3,392.8 292.3,331.2 453.8,331.2 453.8,269.7" fill="none" stroke="#eef3fb" stroke-width="7" stroke-linejoin="round"/><polyline points="292.3,392.8 292.3,331.2 453.8,331.2 453.8,269.7" fill="none" stroke="#9fd3e6" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#desal-site-aw)"/>
+<polyline points="407.7,177.4 407.7,138.9" fill="none" stroke="#eef3fb" stroke-width="7" stroke-linejoin="round"/><polyline points="407.7,177.4 407.7,138.9" fill="none" stroke="#9fd3e6" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#desal-site-aw)"/>
+<polyline points="453.8,177.4 453.8,115.8" fill="none" stroke="#eef3fb" stroke-width="7" stroke-linejoin="round"/><polyline points="453.8,177.4 453.8,115.8" fill="none" stroke="#9fd3e6" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#desal-site-aw)"/>
+<polyline points="500,177.4 500,138.9" fill="none" stroke="#eef3fb" stroke-width="7" stroke-linejoin="round"/><polyline points="500,177.4 500,138.9" fill="none" stroke="#9fd3e6" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#desal-site-aw)"/>
+<polyline points="515.4,500.5 638.5,512 776.9,531.2" fill="none" stroke="#eef3fb" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="396.9" y="126.6" text-anchor="middle" class="nt b">홀턴</text>
+<text x="453.8" y="103.5" text-anchor="middle" class="nt b">공업지구</text>
+<text x="515.4" y="126.6" text-anchor="middle" class="nt b">시내 급수소</text>
+<text x="792.3" y="485.1" text-anchor="middle" class="nt">바다</text>
+<text x="576.9" y="552.8" text-anchor="middle" class="nt">농축수 배출</text>
+<text transform="translate(205 354.3) rotate(-90)" text-anchor="middle" class="rn" font-size="15">정문 검문소</text>
+<text x="300" y="220.5" text-anchor="middle" class="rn" font-size="15">관리동</text>
+<text x="300" y="237.5" text-anchor="middle" class="ra">192 m²</text>
+<text x="453.8" y="220.5" text-anchor="middle" class="rn" font-size="15">송수 밸브실</text>
+<text x="453.8" y="237.5" text-anchor="middle" class="ra">192 m²</text>
+<text x="292.3" y="443.6" text-anchor="middle" class="rn" font-size="15">저수조</text>
+<text x="292.3" y="460.6" text-anchor="middle" class="ra">196 m²</text>
+<text x="446.2" y="443.6" text-anchor="middle" class="rn" font-size="15">막여과동</text>
+<text x="446.2" y="460.6" text-anchor="middle" class="ra">324 m²</text>
+<text x="600" y="435.9" text-anchor="middle" class="rn" font-size="15">전처리 수조</text>
+<text x="600" y="452.9" text-anchor="middle" class="ra">224 m²</text>
+<text x="707.7" y="428.2" text-anchor="middle" class="rn" font-size="12.8">취수 펌프장</text>
+<text x="707.7" y="445.2" text-anchor="middle" class="ra">100 m²</text>
+<g transform="translate(64 640)"><circle r="22" fill="none" stroke="#eef3fb" stroke-width="1.6"/><path d="M0 -30L7 6L0 0L-7 6Z" fill="#eef3fb"/><text y="-36" text-anchor="middle" class="dm b">N</text></g>
+<g transform="translate(110 648)"><rect x="0" y="0" width="38.5" height="7" fill="#eef3fb" stroke="#eef3fb" stroke-width="1.2"/><rect x="38.5" y="0" width="38.5" height="7" fill="none" stroke="#eef3fb" stroke-width="1.2"/><text x="0" y="24" class="dm">0</text><text x="76.9" y="24" text-anchor="middle" class="dm">10 m</text></g>
+<g class="tb"><rect x="560" y="612" width="420" height="88" fill="#3d5c94" stroke="#eef3fb" stroke-width="1.6"/><path d="M560 656H980M810 656V700" stroke="#eef3fb" stroke-width="1"/><text x="572" y="632" class="tbs">서전트 인더스트리 · 애틸렌</text><text x="572" y="650" class="tbt">담수화 시설</text><text x="572" y="678" class="tbs">도면</text><text x="572" y="696" class="tbv">배치도 · 물 흐름</text><text x="822" y="678" class="tbs">도면 번호</text><text x="822" y="696" class="tbv mono">WD-SITE</text></g>
+</g>
+<g class="hits"><rect class="hit" x="176.9" y="300.5" width="46.2" height="107.7" data-k="desal-site-dgate" tabindex="0" role="button" aria-label="정문 검문소"/><rect class="hit" x="238.5" y="177.4" width="123.1" height="92.3" data-k="desal-site-dadm" tabindex="0" role="button" aria-label="관리동"/><rect class="hit" x="392.3" y="177.4" width="123.1" height="92.3" data-k="desal-site-valve" tabindex="0" role="button" aria-label="송수 밸브실, 출입 제한"/><rect class="hit" x="238.5" y="392.8" width="107.7" height="107.7" data-k="desal-site-tank" tabindex="0" role="button" aria-label="저수조"/><rect class="hit" x="376.9" y="377.4" width="138.5" height="138.5" data-k="desal-site-ro" tabindex="0" role="button" aria-label="막여과동"/><rect class="hit" x="546.2" y="377.4" width="107.7" height="123.1" data-k="desal-site-pre" tabindex="0" role="button" aria-label="전처리 수조"/><rect class="hit" x="669.2" y="392.8" width="76.9" height="76.9" data-k="desal-site-intake" tabindex="0" role="button" aria-label="취수 펌프장"/></g></svg></div></div>
+      <div class="info" aria-live="polite"><p class="info-h"><span class="in">방을 고르세요</span><span class="ir"></span></p><p class="it">방 위에 마우스를 올리거나 누르면 설명이 나옵니다.</p><p class="is op-note" hidden></p></div>
+    </figure>
+    <table class="rooms" data-f="desal-site"><caption>배치도 방 목록</caption><tbody><tr><th scope="row">정문 검문소</th><td>칩을 찍어야 들어가는 문.</td></tr><tr><th scope="row">관리동</th><td>직원 사무실과 수질 검사실.</td></tr><tr><th scope="row">송수 밸브실 <span class="tag">출입 제한</span></th><td>물을 어디로 얼마나 보낼지 정하는 곳. 홀턴과 공업지구 쪽 밸브가 먼저 열립니다.</td></tr><tr><th scope="row">저수조</th><td>만든 물을 모아 두는 큰 탱크.</td></tr><tr><th scope="row">막여과동</th><td>바닷물에서 소금을 걸러 마실 물을 만드는 곳. 시설의 심장입니다.</td></tr><tr><th scope="row">전처리 수조</th><td>모래와 찌꺼기를 먼저 걸러 내는 수조.</td></tr><tr><th scope="row">취수 펌프장</th><td>바다에서 물을 끌어올리는 곳.</td></tr></tbody></table>
+  </section>
+  <section class="sec" aria-labelledby="h-legend"><h2 id="h-legend">읽는 법</h2><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="lgh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#eef3fb" stroke-opacity=".5" stroke-width="1.6"/></pattern></defs></svg><ul class="legend"><li><svg viewBox="0 0 52 28" aria-hidden="true"><rect x="2" y="6" width="48" height="16" fill="none" stroke="#eef3fb" stroke-width="7"/><rect x="2" y="6" width="48" height="16" fill="none" stroke="#3d5c94" stroke-width="3"/></svg><span><b>속 빈 두꺼운 선</b>: 바깥벽</span></li><li><svg viewBox="0 0 52 28" aria-hidden="true"><path d="M2 22H18M34 22H50" stroke="#eef3fb" stroke-width="2.2"/><path d="M18 22L18 6" stroke="#eef3fb" stroke-width="1.5"/><path d="M34 22A16 16 0 0 0 18 6" fill="none" stroke="#eef3fb" stroke-width=".8" stroke-dasharray="3 2"/></svg><span><b>선과 점선 호</b>: 문. 호가 그려진 쪽으로 열림</span></li><li><svg viewBox="0 0 52 28" aria-hidden="true"><path d="M2 14H50" stroke="#eef3fb" stroke-width="1.4" stroke-dasharray="5 4"/></svg><span><b>끊긴 선</b>: 셔터, 차가 드나드는 문</span></li><li><svg viewBox="0 0 52 28" aria-hidden="true"><path d="M2 11.4H50M2 16.6H50" stroke="#eef3fb" stroke-width="1.1"/><path d="M2 14H50" stroke="#eef3fb" stroke-width=".7"/></svg><span><b>세 줄</b>: 창문</span></li><li><svg viewBox="0 0 52 28" aria-hidden="true"><rect x="2" y="2" width="48" height="24" fill="url(#lgh)" stroke="#eef3fb" stroke-width="1.4"/></svg><span><b>빗금</b>: 출입 제한. 직원만 들어가거나 잠긴 곳</span></li><li><svg viewBox="0 0 52 28" aria-hidden="true"><path d="M8 3H44M8 9H44M8 15H44M8 21H44" stroke="#eef3fb" stroke-width=".9"/><path d="M26 25V5" stroke="#eef3fb" stroke-width="1.6"/><path d="M22 9L26 3L30 9" fill="none" stroke="#eef3fb" stroke-width="1.6"/></svg><span><b>가로줄과 화살표</b>: 계단. 화살표 방향이 위층</span></li><li><svg viewBox="0 0 52 28" aria-hidden="true"><path d="M2 14H50" stroke="#eef3fb" stroke-width="7"/><path d="M2 14H46" stroke="#9fd3e6" stroke-width="3.4"/></svg><span><b>하늘색 굵은 선</b>: 물길</span></li><li><svg viewBox="0 0 52 28" aria-hidden="true"><circle cx="26" cy="14" r="10" fill="#3d5c94" stroke="#eef3fb" stroke-width="2.4"/><path d="M20 14h12M26 8v12" stroke="#eef3fb" stroke-width="1.2"/></svg><span><b>십자 원</b>: 하수도 맨홀</span></li></ul></section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p><a href="index.html">혁명군 2기수 안내로 돌아가기</a> · <a href="map.html">애틸렌 도시 지도</a></p>
+    <p><a href="https://sh345643-bot.github.io/Sargent-Industries/">1기수 사이트 (2038)</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var INFO={"hq-1f-dock": {"n": "인계 도크", "f": "1층", "r": false, "t": "수거 차량이 들어와 멈추는 곳. 전원이 꺼진 채 실려 온 안드로이드가 여기서 회사로 넘어옵니다.", "s": "", "g": ""}, "hq-1f-check": {"n": "검수실", "f": "1층", "r": true, "t": "실려 온 안드로이드를 확인하고, 전원을 끌 때 연결했던 액션아키테크닉 기기를 떼어 내는 곳.", "s": "", "g": ""}, "hq-1f-boot": {"n": "재가동실", "f": "1층", "r": false, "t": "전원을 다시 켜는 곳. 깨어나면 여기서 회사의 수거 목적과 내부 구역에 관한 첫 안내를 받습니다.", "s": "", "g": ""}, "hq-1f-guard": {"n": "경비실", "f": "1층", "r": true, "t": "직원 출입구와 인계 도크를 지켜보는 곳.", "s": "", "g": ""}, "hq-1f-gate": {"n": "직원 출입구", "f": "1층", "r": true, "t": "직원이 칩을 찍고 드나드는 문. 홀턴 안쪽 길로 열립니다.", "s": "", "g": ""}, "hq-1f-store": {"n": "기기 보관실", "f": "1층", "r": true, "t": "전원 종료용 액션아키테크닉 기기와 수거 장비를 두는 곳.", "s": "", "g": ""}, "hq-1f-team": {"n": "수거팀 사무실", "f": "1층", "r": true, "t": "반환 신청을 받고, 신청 후 이틀 안에 방문할 수거 일정을 짜는 곳.", "s": "", "g": ""}, "hq-1f-lobby": {"n": "로비", "f": "1층", "r": false, "t": "반환을 신청하러 온 사람과 손님을 맞는 곳. 안쪽으로 들어가려면 칩 게이트를 지나야 합니다.", "s": "", "g": ""}, "hq-2f-chgA": {"n": "충전실 A", "f": "2층", "r": false, "t": "반환된 안드로이드가 쉬면서 충전하는 방. 침상마다 충전 단자가 있습니다.", "s": "", "g": ""}, "hq-2f-chgB": {"n": "충전실 B", "f": "2층", "r": false, "t": "충전실 A와 같은 방. 두 방을 합쳐 스무 명 남짓 지낼 수 있습니다.", "s": "", "g": ""}, "hq-2f-fix": {"n": "정비실", "f": "2층", "r": false, "t": "고장 난 곳을 고치는 방. 직원이 함께 있을 때만 쓸 수 있습니다.", "s": "", "g": ""}, "hq-2f-guide": {"n": "안내원실", "f": "2층", "r": false, "t": "안내원 P가 머무는 방.", "s": "", "g": ""}, "hq-2f-hall": {"n": "공용 홀", "f": "2층", "r": false, "t": "반환된 안드로이드들이 함께 지내는 가장 넓은 방. 안내원 P와 이야기를 나누는 곳입니다.", "s": "", "g": ""}, "hq-2f-obs": {"n": "관찰실", "f": "2층", "r": true, "t": "공용 홀 쪽 벽이 한쪽에서만 보이는 유리입니다. 직원만 들어갑니다.", "s": "", "g": ""}, "hq-2f-rec": {"n": "기록실", "f": "2층", "r": true, "t": "반환된 안드로이드의 감정 징후와 반환 경위를 모아 두는 방.", "s": "", "g": ""}, "hq-2f-ctrl": {"n": "제어실", "f": "2층", "r": true, "t": "회사가 기기에 심은 제어장치를 다루는 방. 문제 행동을 하면 여기서 행동을 멈추고, 갈 수 있는 구역을 좁힙니다.", "s": "", "g": ""}, "eden-1f-ready": {"n": "출동 대기실", "f": "1층", "r": false, "t": "경비원이 출동을 기다리는 곳. 차량 통로와 바로 이어집니다.", "s": "", "g": ""}, "eden-1f-gear": {"n": "장비실", "f": "1층", "r": true, "t": "방탄복, 무전기, 휴대용 칩 판독기를 두는 곳.", "s": "", "g": ""}, "eden-1f-arms": {"n": "무기고", "f": "1층", "r": true, "t": "잠긴 방. 열쇠와 칩 인증이 둘 다 있어야 열립니다.", "s": "", "g": ""}, "eden-1f-cell": {"n": "구금실", "f": "1층", "r": true, "t": "검문소에서 붙잡은 사람을 잠시 가둬 두는 방. 칩이 없는 사람은 여기서 경찰에 넘겨집니다.", "s": "", "g": ""}, "eden-1f-cars": {"n": "차량 통로", "f": "1층", "r": false, "t": "본관을 지나 경비 차량 주차장으로 나가는 통로.", "s": "", "g": ""}, "eden-1f-idc": {"n": "신원 조회 창구", "f": "1층", "r": false, "t": "방문자의 칩을 읽고 출입을 허가하는 창구.", "s": "", "g": ""}, "eden-1f-elob": {"n": "로비", "f": "1층", "r": false, "t": "남쪽 정문으로 들어오면 바로 보이는 곳.", "s": "", "g": ""}, "eden-2f-ctl": {"n": "관제실", "f": "2층", "r": false, "t": "도시 검문소 네 곳의 화면과 칩 조회 결과가 모이는 곳. 밤낮없이 사람이 앉아 있습니다.", "s": "", "g": ""}, "eden-2f-comm": {"n": "통신실", "f": "2층", "r": false, "t": "출동 차량과 검문소에 지시를 보내는 곳.", "s": "", "g": ""}, "eden-2f-esrv": {"n": "서버실", "f": "2층", "r": true, "t": "검문소에서 읽은 칩 기록이 쌓이는 곳.", "s": "", "g": ""}, "eden-2f-brief": {"n": "브리핑실", "f": "2층", "r": false, "t": "출동 전에 경비원을 모으는 방.", "s": "", "g": ""}, "eden-2f-eoff": {"n": "사무실", "f": "2층", "r": false, "t": "일반 직원 사무실.", "s": "", "g": ""}, "eden-3f-recep": {"n": "응접실", "f": "3층", "r": false, "t": "손님을 맞는 방. 홀턴 쪽 사람들이 주로 찾아옵니다.", "s": "", "g": ""}, "eden-3f-secy": {"n": "비서실", "f": "3층", "r": false, "t": "이사실로 가려면 이 방을 지나야 합니다.", "s": "", "g": ""}, "eden-3f-exec": {"n": "이사실", "f": "3층", "r": false, "t": "이사의 방. 동쪽 창으로 성벽 너머 홀턴이 보입니다.", "s": "", "g": ""}, "eden-3f-roofup": {"n": "옥상 출입", "f": "3층", "r": false, "t": "헬기장으로 올라가는 계단.", "s": "", "g": ""}, "eden-3f-meet": {"n": "회의실", "f": "3층", "r": false, "t": "임원 회의실.", "s": "", "g": ""}, "eden-rf-pad": {"n": "헬기장", "f": "옥상", "r": false, "t": "지도에 그려진 옥상 헬기장. 이사와 손님이 홀턴을 거치지 않고 드나듭니다.", "s": "", "g": ""}, "eden-rf-hut": {"n": "옥상 출입", "f": "옥상", "r": false, "t": "3층에서 올라오는 계단실.", "s": "", "g": ""}, "eden-rf-hvac": {"n": "설비", "f": "옥상", "r": false, "t": "냉각기와 안테나.", "s": "", "g": ""}, "bohoso-1f-visit": {"n": "정문·면회실", "f": "1층", "r": false, "t": "바깥 사람을 만날 수 있는 유일한 방.", "s": "", "g": ""}, "bohoso-1f-boff": {"n": "사무실", "f": "1층", "r": true, "t": "원장과 직원의 사무실.", "s": "", "g": ""}, "bohoso-1f-med": {"n": "의무실", "f": "1층", "r": false, "t": "아이들의 기억칩을 검사하는 곳.", "s": "", "g": ""}, "bohoso-1f-dine": {"n": "식당", "f": "1층", "r": false, "t": "아이들이 모여 밥을 먹는 곳. 식사 때 물은 정해진 양만 나옵니다.", "s": "", "g": ""}, "bohoso-1f-garage": {"n": "차고", "f": "1층", "r": true, "t": "뒷문으로 차가 드나드는 곳.", "s": "", "g": ""}, "bohoso-1f-yard": {"n": "뒷마당", "f": "1층", "r": false, "t": "담 너머가 쓰레기 처리장입니다. 하수도 맨홀이 하나 있습니다.", "s": "", "g": ""}, "bohoso-1f-drive": {"n": "차 나가는 길", "f": "1층", "r": false, "t": "차고에서 뒷길로 나가는 길.", "s": "", "g": ""}, "bohoso-2f-bedA": {"n": "침실 A", "f": "2층", "r": false, "t": "여러 아이가 함께 자는 방. 침대가 두 줄로 붙어 있습니다.", "s": "", "g": ""}, "bohoso-2f-bedB": {"n": "침실 B", "f": "2층", "r": false, "t": "침실 A와 같은 방.", "s": "", "g": ""}, "bohoso-2f-watch": {"n": "감독실", "f": "2층", "r": true, "t": "밤에 아이들을 지키는 직원 방. 창으로 복도가 한눈에 보입니다.", "s": "", "g": ""}, "bohoso-2f-bedC": {"n": "침실 C", "f": "2층", "r": false, "t": "가장 어린 아이들이 자는 방.", "s": "", "g": ""}, "bohoso-2f-bath": {"n": "세면장", "f": "2층", "r": false, "t": "물이 귀해서 정해진 시간에만 물이 나옵니다.", "s": "", "g": ""}, "bohoso-2f-brec": {"n": "기록실", "f": "2층", "r": true, "t": "아이들의 칩 등록 기록을 두는 방.", "s": "", "g": ""}, "base-gf-fhall": {"n": "공장 홀", "f": "지상", "r": false, "t": "멈춘 기계와 녹슨 컨베이어가 남은 넓은 홀. 톱날 지붕 창으로 빛이 듭니다. 기계 하나 밑에 지하로 가는 해치가 있습니다.", "s": "", "g": ""}, "base-gf-foff": {"n": "옛 사무실", "f": "지상", "r": false, "t": "창문이 깨진 사무실. 바깥 길을 지켜보는 자리로 씁니다.", "s": "", "g": ""}, "base-gf-load": {"n": "하역장", "f": "지상", "r": false, "t": "예전에 트럭이 짐을 싣던 곳. 셔터는 녹슬어 반쯤 내려와 있습니다.", "s": "", "g": ""}, "base-gf-rain": {"n": "빗물 탱크", "f": "지상", "r": false, "t": "지붕 빗물을 받아 두는 탱크. 칩 없이 구할 수 있는 몇 안 되는 물입니다.", "s": "", "g": ""}, "base-b1-ops": {"n": "작전실", "f": "지하", "r": false, "t": "임무를 짜는 방. 벽에 도시 지도가 붙어 있습니다.", "s": "", "g": ""}, "base-b1-dormA": {"n": "숙소 A", "f": "지하", "r": false, "t": "여럿이 함께 자는 방. 침대 대신 매트를 깔았습니다.", "s": "", "g": ""}, "base-b1-dormB": {"n": "숙소 B", "f": "지하", "r": false, "t": "숙소 A와 같은 방.", "s": "", "g": ""}, "base-b1-proom": {"n": "P의 방", "f": "지하", "r": false, "t": "리더 P의 방. P는 바깥을 자주 오가서 비어 있을 때가 많습니다.", "s": "", "g": ""}, "base-b1-water": {"n": "물 저장고", "f": "지하", "r": false, "t": "모아 둔 물. 칩이 없으면 급수소에서 물을 받을 수 없어서 늘 모자랍니다.", "s": "", "g": ""}, "base-b1-rmed": {"n": "의무실", "f": "지하", "r": false, "t": "다친 사람을 돌보는 방. 병원에 갈 수 없어서 여기서 해결합니다.", "s": "", "g": ""}, "base-b1-hatchst": {"n": "해치 계단", "f": "지하", "r": false, "t": "공장 홀 기계 밑 해치로 올라가는 계단.", "s": "", "g": ""}, "base-b1-sewer": {"n": "하수도 연결 통로", "f": "지하", "r": false, "t": "하수도로 이어지는 문. 보호소, 주택가, 해변 배수구까지 검사 없이 갈 수 있습니다.", "s": "", "g": ""}, "desal-site-dgate": {"n": "정문 검문소", "f": "배치도", "r": false, "t": "칩을 찍어야 들어가는 문.", "s": "", "g": ""}, "desal-site-dadm": {"n": "관리동", "f": "배치도", "r": false, "t": "직원 사무실과 수질 검사실.", "s": "", "g": ""}, "desal-site-valve": {"n": "송수 밸브실", "f": "배치도", "r": true, "t": "물을 어디로 얼마나 보낼지 정하는 곳. 홀턴과 공업지구 쪽 밸브가 먼저 열립니다.", "s": "", "g": ""}, "desal-site-tank": {"n": "저수조", "f": "배치도", "r": false, "t": "만든 물을 모아 두는 큰 탱크.", "s": "", "g": ""}, "desal-site-ro": {"n": "막여과동", "f": "배치도", "r": false, "t": "바닷물에서 소금을 걸러 마실 물을 만드는 곳. 시설의 심장입니다.", "s": "", "g": ""}, "desal-site-pre": {"n": "전처리 수조", "f": "배치도", "r": false, "t": "모래와 찌꺼기를 먼저 걸러 내는 수조.", "s": "", "g": ""}, "desal-site-intake": {"n": "취수 펌프장", "f": "배치도", "r": false, "t": "바다에서 물을 끌어올리는 곳.", "s": "", "g": ""}};
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t,focus){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+    if(focus)t.focus();
+    if(history.replaceState)history.replaceState(null,'','#'+t.id.slice(2));
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t);});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
+      pick(tabs[(i+d+tabs.length)%tabs.length],true);
+    });
+  });
+  var h0=document.getElementById('t-'+location.hash.slice(1));if(h0)pick(h0);
+  [].forEach.call(document.querySelectorAll('.bld'),function(p){
+    var btns=p.querySelectorAll('.seg button'),inN=p.querySelector('.in'),inR=p.querySelector('.ir'),inT=p.querySelector('.it'),inS=p.querySelector('.is'),pinned=null;
+    function show(k){
+      var d=INFO[k];if(!d)return;
+      inN.textContent=d.n;inR.textContent=d.f+(d.r?' · 출입 제한':'')+(d.g?' · '+d.g:'');
+      inT.textContent=d.t||'';inS.textContent=d.s||'';inS.hidden=!d.s;
+    }
+    function clear(){inN.textContent='방을 고르세요';inR.textContent='';inT.textContent='방 위에 마우스를 올리거나 누르면 설명이 나옵니다.';inS.hidden=true;}
+    function mark(el){[].forEach.call(p.querySelectorAll('.hit.on'),function(h){h.classList.remove('on');});if(el)el.classList.add('on');}
+    [].forEach.call(btns,function(b){b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');
+      [].forEach.call(btns,function(x){x.setAttribute('aria-pressed',x===b);});
+      [].forEach.call(p.querySelectorAll('[data-f]'),function(el){if(el.tagName!=='BUTTON')el.hidden=el.getAttribute('data-f')!==f;});
+      pinned=null;mark(null);clear();
+    });});
+    [].forEach.call(p.querySelectorAll('.hit'),function(h){
+      var k=h.getAttribute('data-k');
+      h.addEventListener('mouseenter',function(){if(!pinned){mark(h);show(k);}});
+      h.addEventListener('mouseleave',function(){if(!pinned){mark(null);clear();}});
+      h.addEventListener('focus',function(){mark(h);show(k);});
+      h.addEventListener('click',function(e){e.stopPropagation();if(pinned===h){pinned=null;mark(null);clear();}else{pinned=h;mark(h);show(k);}});
+      h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click();}});
+    });
+    p.querySelector('.scroll').addEventListener('click',function(){if(pinned){pinned=null;mark(null);clear();}});
+  });
+})();
+</script>
+</body>
+</html>
