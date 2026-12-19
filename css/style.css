@@ -176,6 +176,14 @@ a{color:inherit}
 .signal-figs figure:hover{border-color:var(--ink)}
 .signal-figs figure:hover figcaption{background:var(--black);box-shadow:inset 0 0 0 2px var(--ink)}
 .signal-name{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;line-height:1.2;margin-bottom:.75rem}
+.signal-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-top:2rem}
+.signal-more .signal-name{font-size:clamp(1.5rem,3vw,1.9rem)}
+.signal-more .panel{margin-top:0}
+.signal-more .sig-fig + .tag{margin-top:1.6rem}
+.sig-fig{position:relative;display:grid;place-items:center;height:15rem;margin:0 0 .5rem;padding:1rem;background:var(--black);border:2px solid #4a4a4a;overflow:hidden;transition:border-color .2s}
+.sig-fig img{max-height:12.6rem;width:auto;transition:transform .45s var(--ease)}
+.signal-more .panel:hover .sig-fig{border-color:var(--ink)}
+.signal-more .panel:hover .sig-fig img{transform:translateY(-.35rem) rotate(-3deg)}
 
 /* 04 진행: 칸 나눈 타일 */
 .tiles{margin-top:2.25rem;display:grid;gap:.5rem}
@@ -218,7 +226,7 @@ a{color:inherit}
   .hero-grid{grid-template-columns:1fr;padding:3rem 0 4rem;min-height:0}
   .hero::after{clip-path:polygon(100% 52%,100% 100%,0 100%)}
   .hero-sign{width:min(17rem,70vw)}
-  .us-grid,.signal{grid-template-columns:1fr}
+  .us-grid,.signal,.signal-more{grid-template-columns:1fr}
   .slip{margin-top:0;max-width:20rem}
 }
 @media (max-width:760px){
